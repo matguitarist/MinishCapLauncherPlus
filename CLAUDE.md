@@ -23,7 +23,7 @@ Shared rules for how every project is laid out and named:
 - `build.sh` builds, signs, and installs `~/Applications/MinishCapLauncherPlus.app`.
 - Release: `tools/release.sh <version>` (settings in `release.conf`, version in `Info.plist.in`). Use the
   mac-release skill. The Sparkle key is this app's own, under the Keychain account `minishcaplauncherplus`.
-- `Icon/AppIcon.icon` the app icon (still Metroid Advance Launcher Plus's: replace it with the app-icon skill).
+- `Icon/AppIcon.icon` the app icon: a leaf in front of a low sun, on Minish green.
 - `docs/research/minish-cap.md` what the build needs and why.
 
 ## What differs from Metroid Advance Launcher Plus

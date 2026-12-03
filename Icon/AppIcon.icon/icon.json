@@ -1,6 +1,6 @@
 {
   "fill": {
-    "automatic-gradient": "srgb:0.07000,0.34000,0.72000,1.00000"
+    "automatic-gradient": "srgb:0.16000,0.52000,0.22000,1.00000"
   },
   "groups": [
     {
@@ -8,13 +8,13 @@
         {
           "glass": true,
           "image-name": "front.svg",
-          "name": "nucleus"
+          "name": "leaf"
         },
         {
           "glass": true,
           "image-name": "back.svg",
-          "name": "membrane",
-          "opacity": 0.55
+          "name": "sun",
+          "opacity": 0.35
         }
       ],
       "shadow": {
