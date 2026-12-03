@@ -4,6 +4,8 @@ A native Apple silicon Mac launcher that builds and plays
 [MinishCapRecomp](https://github.com/mstan/MinishCapRecomp), the native port of The Legend of Zelda:
 The Minish Cap, from your own ROM, right on your Mac.
 
+**[Download Minish Cap Launcher Plus](https://github.com/matguitarist/MinishCapLauncherPlus/releases/latest/download/MinishCapLauncherPlus.dmg)** (macOS 26 or later, Apple silicon)
+
 You need your own copy of The Legend of Zelda: The Minish Cap (USA). Minish Cap Launcher Plus never
 downloads, copies or ships a ROM, a BIOS or any Nintendo art, and includes no game files: it fetches the
 game's open source code from GitHub, generates the game from your ROM on your Mac, and compiles it there.
