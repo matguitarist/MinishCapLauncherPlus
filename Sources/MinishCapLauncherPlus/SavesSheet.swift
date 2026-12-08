@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import MinishCapLauncherPlusKit
 import SwiftUI
 import UniformTypeIdentifiers

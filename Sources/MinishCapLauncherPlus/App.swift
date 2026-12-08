@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import AppTestKit
 import FileKit
 import LogKit
@@ -75,7 +76,7 @@ struct MinishCapLauncherPlusApp: App {
             }
             PageCommands(pages: SidebarItem.allCases, title: \.title) { model.sidebar = $0 }
             StandardCommands(app: "Minish Cap Launcher Plus", repository: "matguitarist/MinishCapLauncherPlus",
-                             updates: AppUpdates(isAvailable: Updater.shared.isAvailable) { Updater.shared.checkForUpdates() },
+                             updates: AppUpdates(isAvailable: AppUpdater.shared.isAvailable) { AppUpdater.shared.checkForUpdates() },
                              about: { AboutCredits.show(versions: model.newestVersions) },
                              log: .page { model.sidebar = .log },
                              logShortcut: KeyboardShortcut("l", modifiers: [.command, .option])) {
@@ -99,7 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Started from a terminal, the process is not a foreground app yet.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate()
-        _ = Updater.shared
+        _ = AppUpdater.shared
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -139,8 +140,8 @@ final class AppModel {
     var language = AppLanguage.current {
         didSet { language.apply() }
     }
-    var checksForUpdates = Updater.shared.automaticallyChecks {
-        didSet { Updater.shared.automaticallyChecks = checksForUpdates }
+    var checksForUpdates = AppUpdater.shared.automaticallyChecks {
+        didSet { AppUpdater.shared.automaticallyChecks = checksForUpdates }
     }
 
     let container: ModelContainer
