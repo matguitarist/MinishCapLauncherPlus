@@ -128,15 +128,11 @@ extension AppModel {
     }
 }
 
-/// The save backups of one profile (S-033): back up now, restore one (asks first), restore from a zip.
+/// The save backups of one profile (S-033), in LauncherKitUI's sheet: back up now, restore one (asks first),
+/// restore from a zip.
 struct SavesSheet: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
     let profile: Profile
-    @State private var backups: [SaveBackup.Backup] = []
-    @State private var selection: URL?
-    @State private var confirmRestore: URL?
-    @State private var choosingFile = false
     @State private var emulatorSaves: [URL] = []
     @State private var confirmImport: URL?
     @State private var choosingSave = false
@@ -144,101 +140,31 @@ struct SavesSheet: View {
     private var playingThis: Bool { model.game?.profileID == profile.uuid }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Text("Saves of \(profile.name)")
-                .font(.headline)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Space.lg)
-                .accessibilityAddTraits(.isHeader)
-            Divider()
-            List(backups, selection: $selection) { backup in
-                HStack(spacing: Space.md) {
-                    Label(backup.name, systemImage: "doc.zipper")
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                    Spacer(minLength: Space.lg)
-                    Text(backup.size.formatted(.byteCount(style: .file).locale(.app)))
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                }
-                .tag(backup.url)
-                .contextMenu {
-                    Button("Restore…") { confirmRestore = backup.url }
-                        .disabled(playingThis)
-                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([backup.url]) }
-                    Divider()
-                    Button("Move to Trash") {
-                        try? FileManager.default.trashItem(at: backup.url, resultingItemURL: nil)
-                        reload()
-                    }
-                }
-            }
-            .overlay {
-                if backups.isEmpty {
-                    ContentUnavailableView("No Backups", systemImage: "archivebox",
-                                           description: Text("Back up this profile's save to keep a copy you can restore."))
-                }
-            }
-            .frame(minWidth: 560, maxWidth: .infinity, minHeight: 280, maxHeight: 280)
-            if let message = model.backupError ?? model.backupMessage {
-                Divider()
-                Label(message, systemImage: model.backupError == nil ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .symbolRenderingMode(.multicolor)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Space.lg)
-                    .padding(.vertical, Space.md)
-            }
-            Divider()
-            HStack(spacing: Space.md) {
-                Button("Back Up Now") { Task { await model.backUpSaves(profile); reload() } }
-                    .help("Zip this profile's saves (⌘B)")
-                Button("Restore from File…") { choosingFile = true }
-                    .help("Restore saves from a zip, such as a backup from another Mac")
-                    .disabled(playingThis)
-                Menu("Import Save") {
-                    if !emulatorSaves.isEmpty {
-                        Section("Found on This Mac") {
-                            ForEach(emulatorSaves, id: \.self) { save in
-                                Button { confirmImport = save } label: {
-                                    Text(verbatim: "\(save.lastPathComponent) (\(save.deletingLastPathComponent().lastPathComponent))")
-                                }
+        SaveBackupsSheet(profileName: profile.name, folder: DataFolder.backups(for: profile.uuid), layout: .gba,
+                         isPlaying: playingThis, isBusy: model.backingUp,
+                         message: model.backupMessage, error: model.backupError,
+                         emptyMessage: String(localized: "Back up this profile's save to keep a copy you can restore."),
+                         backUp: { await model.backUpSaves(profile) },
+                         restore: { await model.restoreSaves(profile, from: $0) }) {
+            Menu("Import Save") {
+                if !emulatorSaves.isEmpty {
+                    Section("Found on This Mac") {
+                        ForEach(emulatorSaves, id: \.self) { save in
+                            Button { confirmImport = save } label: {
+                                Text(verbatim: "\(save.lastPathComponent) (\(save.deletingLastPathComponent().lastPathComponent))")
                             }
                         }
                     }
-                    Button("Choose File…") { choosingSave = true }
                 }
-                .fixedSize()
-                .help("Bring a save from mGBA, RetroArch or another emulator into this profile")
-                .disabled(playingThis)
-                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([DataFolder.backups(for: profile.uuid)]) }
-                    .disabled(backups.isEmpty)
-                Spacer()
-                if model.backingUp { ProgressView().controlSize(.small) }
-                Button("Restore…") { confirmRestore = selection }
-                    .disabled(selection == nil || playingThis)
-                    .help(playingThis ? String(localized: "Quit the game to restore saves") : String(localized: "Replace this profile's saves with the selected backup"))
-                Button("Done") { dismiss() }
-                    .keyboardShortcut(.defaultAction)
+                Button("Choose File…") { choosingSave = true }
             }
-            .disabled(model.backingUp)
-            .padding(Space.lg)
-            .fixedSize(horizontal: true, vertical: false)
-        }
-        .confirmationDialog("Restore these saves?", isPresented: Binding(get: { confirmRestore != nil }, set: { if !$0 { confirmRestore = nil } })) {
-            Button("Restore") {
-                if let zip = confirmRestore { Task { await model.restoreSaves(profile, from: zip); reload() } }
-            }
-            .keyboardShortcut(.defaultAction)
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("The current saves of \(profile.name) are replaced. They're backed up first, so you can go back.")
-        }
-        .fileImporter(isPresented: $choosingFile, allowedContentTypes: [.zip]) { result in
-            if case .success(let url) = result { confirmRestore = url }
+            .fixedSize()
+            .help("Bring a save from mGBA, RetroArch or another emulator into this profile")
+            .disabled(playingThis)
         }
         .confirmationDialog("Replace this profile's save?", isPresented: Binding(get: { confirmImport != nil }, set: { if !$0 { confirmImport = nil } })) {
             Button("Replace") {
-                if let save = confirmImport { Task { await model.importSave(profile, from: save); reload() } }
+                if let save = confirmImport { Task { await model.importSave(profile, from: save) } }
             }
             .keyboardShortcut(.defaultAction)
             Button("Cancel", role: .cancel) {}
@@ -251,18 +177,10 @@ struct SavesSheet: View {
                 if case .success(let url) = result { confirmImport = url }
             }
         }
-        .onExitCommand { dismiss() }
-        .task { reload() }
-        .onChange(of: model.backingUp) { if !model.backingUp { reload() } }
-        .noInitialFocus()
+        .task { emulatorSaves = model.emulatorSaves(for: profile) }
+        .onChange(of: model.backingUp) { emulatorSaves = model.emulatorSaves(for: profile) }
     }
 
     /// .srm and .sav, any type the system gives them.
     static let saveTypes: [UTType] = [UTType(filenameExtension: "srm"), UTType(filenameExtension: "sav")].compactMap { $0 } + [.data]
-
-    private func reload() {
-        backups = SaveBackup(.gba).list(in: DataFolder.backups(for: profile.uuid))
-        emulatorSaves = model.emulatorSaves(for: profile)
-        if let selection, !backups.contains(where: { $0.url == selection }) { self.selection = nil }
-    }
 }
