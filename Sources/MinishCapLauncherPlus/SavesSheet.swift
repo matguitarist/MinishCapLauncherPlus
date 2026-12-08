@@ -38,9 +38,9 @@ extension AppModel {
         defer { backingUp = false }
         backupError = nil
         backupMessage = nil
-        let saves = SaveBackup.saves(game: profile.gameFolder), folder = DataFolder.backups(for: profile.uuid), name = profile.name
+        let saves = SaveLayout.gba.saves(game: profile.gameFolder), folder = DataFolder.backups(for: profile.uuid), name = profile.name
         let result = await Task.detached(priority: .userInitiated) { () async -> Result<URL, SaveBackup.Failure> in
-            do throws(SaveBackup.Failure) { return .success(try await SaveBackup.backup(saves: saves, into: folder, profileName: name, label: label)) } catch { return .failure(error) }
+            do throws(SaveBackup.Failure) { return .success(try await SaveBackup(.gba).backup(saves: saves, into: folder, profileName: name, label: label)) } catch { return .failure(error) }
         }.value
         switch result {
         case .success(let zip):
@@ -58,15 +58,15 @@ extension AppModel {
     @discardableResult
     func restoreSaves(_ profile: Profile, from zip: URL) async -> Bool {
         guard game?.profileID != profile.uuid, !backingUp else { return false }
-        let saves = SaveBackup.saves(game: profile.gameFolder)
-        let hasSaves = ProfileFiles.hasSaves(game: profile.gameFolder)
+        let saves = SaveLayout.gba.saves(game: profile.gameFolder)
+        let hasSaves = ProfileFiles(.gba).hasSaves(game: profile.gameFolder)
         if hasSaves, await backUpSaves(profile, label: String(localized: "before restore")) == nil { return false }
         backingUp = true
         defer { backingUp = false }
         let scoped = zip.startAccessingSecurityScopedResource()
         defer { if scoped { zip.stopAccessingSecurityScopedResource() } }
         let result = await Task.detached(priority: .userInitiated) { () async -> Result<Void, SaveBackup.Failure> in
-            do throws(SaveBackup.Failure) { return .success(try await SaveBackup.restore(zip, into: saves)) } catch { return .failure(error) }
+            do throws(SaveBackup.Failure) { return .success(try await SaveBackup(.gba).restore(zip, into: saves)) } catch { return .failure(error) }
         }.value
         switch result {
         case .success:
@@ -114,7 +114,7 @@ extension AppModel {
             backupError = error.message
             return false
         }
-        if ProfileFiles.hasSaves(game: profile.gameFolder), await backUpSaves(profile, label: String(localized: "before import")) == nil { return false }
+        if ProfileFiles(.gba).hasSaves(game: profile.gameFolder), await backUpSaves(profile, label: String(localized: "before import")) == nil { return false }
         do {
             try SaveImport.install(data, as: profile.saveFile)
         } catch {
@@ -261,7 +261,7 @@ struct SavesSheet: View {
     static let saveTypes: [UTType] = [UTType(filenameExtension: "srm"), UTType(filenameExtension: "sav")].compactMap { $0 } + [.data]
 
     private func reload() {
-        backups = SaveBackup.list(in: DataFolder.backups(for: profile.uuid))
+        backups = SaveBackup(.gba).list(in: DataFolder.backups(for: profile.uuid))
         emulatorSaves = model.emulatorSaves(for: profile)
         if let selection, !backups.contains(where: { $0.url == selection }) { self.selection = nil }
     }

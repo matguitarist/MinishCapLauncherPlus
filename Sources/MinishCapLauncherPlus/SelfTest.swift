@@ -162,7 +162,7 @@ extension SelfTest {
               (try? Data(contentsOf: profile.saveFile)) == save && DisplaySettings.read(game: profile.gameFolder).scale == 2
               && ((try? model.context.fetch(FetchDescriptor<Profile>())) ?? []).count == count)
         check("Rebuild backs up the saves first",
-              SaveBackup.list(in: DataFolder.backups(for: profile.uuid)).contains { $0.name.contains(String(localized: "before rebuild")) })
+              SaveBackup(.gba).list(in: DataFolder.backups(for: profile.uuid)).contains { $0.name.contains(String(localized: "before rebuild")) })
     }
 
     /// S-005 and S-007: Play runs the built game headless, Stop records the time; a failing run shows the banner and a report.
@@ -367,7 +367,7 @@ extension SelfTest {
             let ok = await model.importSave(profile, from: save)
             check("importing backs up the old save, then replaces it", ok
                   && (try? Data(contentsOf: profile.saveFile)) == Data(repeating: 3, count: Game.minishCap.saveSize)
-                  && SaveBackup.list(in: DataFolder.backups(for: profile.uuid)).contains { $0.name.contains(String(localized: "before import")) },
+                  && SaveBackup(.gba).list(in: DataFolder.backups(for: profile.uuid)).contains { $0.name.contains(String(localized: "before import")) },
                   model.backupError ?? "")
         }
         let zmCopy = await model.duplicate(profile)
@@ -439,7 +439,7 @@ extension SelfTest {
         let profile = Profile(name: "Backed", gameVersion: "0.4.11")
         model.context.insert(profile)
         try? model.context.save()
-        let saves = SaveBackup.saves(game: profile.gameFolder)
+        let saves = SaveLayout.gba.saves(game: profile.gameFolder)
         try? fm.createDirectory(at: saves, withIntermediateDirectories: true)
         let backups = DataFolder.backups(for: profile.uuid)
         let none = await model.backUpSaves(profile)
@@ -452,8 +452,8 @@ extension SelfTest {
         if let zip { await model.restoreSaves(profile, from: zip) }
         check("Restore puts the backup back", (try? String(contentsOf: saves.appending(path: "save.srm"), encoding: .utf8)) == "samus",
               model.backupError ?? "")
-        check("Restore backs up the saves it replaces", SaveBackup.list(in: backups).count == 2
-              && SaveBackup.list(in: backups).contains { $0.name.hasSuffix("(\(String(localized: "before restore")))") })
+        check("Restore backs up the saves it replaces", SaveBackup(.gba).list(in: backups).count == 2
+              && SaveBackup(.gba).list(in: backups).contains { $0.name.hasSuffix("(\(String(localized: "before restore")))") })
         model.delete(profile, keepSaves: false)
         check("deleting a profile deletes its backups", !fm.fileExists(atPath: backups.path))
         model.backupMessage = nil

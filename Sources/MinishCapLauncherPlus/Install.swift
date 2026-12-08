@@ -203,7 +203,7 @@ extension AppModel {
                     if case .missingTools(let names) = failure { install?.missingTools = names }
                     throw failure
                 }
-                if let target, ProfileFiles.hasSaves(game: target.gameFolder),
+                if let target, ProfileFiles(.gba).hasSaves(game: target.gameFolder),
                    await backUpSaves(target, label: String(localized: "before rebuild")) == nil {
                     install?.failure = String(localized: "The saves couldn't be backed up, so nothing was rebuilt. \(backupError ?? "")")
                     return

@@ -82,18 +82,18 @@ enum Snapshot {
             }
             // S-033: the Saves sheet with two backups.
             if run.wants("saves"), let profile = model.currentProfile {
-                let saves = SaveBackup.saves(game: profile.gameFolder)
+                let saves = SaveLayout.gba.saves(game: profile.gameFolder)
                 try? FileManager.default.createDirectory(at: saves, withIntermediateDirectories: true)
                 try? Data(repeating: 1, count: 32768).write(to: saves.appending(path: "metroid_fusion_usa.sav"))
                 let folder = DataFolder.backups(for: profile.uuid)
-                if SaveBackup.list(in: folder).isEmpty {
+                if SaveBackup(.gba).list(in: folder).isEmpty {
                     let date = Date.now.addingTimeInterval(-86400)
-                    _ = try? await SaveBackup.backup(saves: saves, into: folder, profileName: profile.name, label: String(localized: "before restore"), date: date)
-                    _ = try? await SaveBackup.backup(saves: saves, into: folder, profileName: profile.name)
+                    _ = try? await SaveBackup(.gba).backup(saves: saves, into: folder, profileName: profile.name, label: String(localized: "before restore"), date: date)
+                    _ = try? await SaveBackup(.gba).backup(saves: saves, into: folder, profileName: profile.name)
                 }
                 model.sidebar = .minishCap
                 model.backupsFor = profile
-                model.backupMessage = String(localized: "Backed up as \(SaveBackup.list(in: folder).first?.name ?? "").")
+                model.backupMessage = String(localized: "Backed up as \(SaveBackup(.gba).list(in: folder).first?.name ?? "").")
                 await run.forEachAppearance { look in
                     await run.pause(.seconds(1.2))
                     await run.capture("saves", look, window: sheet())
