@@ -1,13 +1,13 @@
 {
-  "originHash" : "eea80d23842e2ad4085f0bb1b5e0ad7c34e3afa62a9fd6accc5b8b23033938a1",
+  "originHash" : "d7cf2905a13181b7ca10c2937fcc8192be5ab285efce503887424fca383665ba",
   "pins" : [
     {
       "identity" : "achievementskit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/AchievementsKit",
       "state" : {
-        "revision" : "921af8816d164325596345df9fdfa5efb571e644",
-        "version" : "0.1.0"
+        "revision" : "df95277aef18393dbb76318e7626afef984bdf62",
+        "version" : "0.2.0"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/AppShellKit",
       "state" : {
-        "revision" : "9c7a27316a28709480ed8ee8f99451c5001b27a0",
-        "version" : "0.2.0"
+        "revision" : "f4765ddbb355d5cab5c0600889116d037aac044a",
+        "version" : "0.3.0"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/AppTestKit",
       "state" : {
-        "revision" : "7038ef7cef0fdd95650f76be2d1db2185b317ac7",
-        "version" : "0.2.0"
+        "revision" : "92bf5ecc05360358d3adca0e2a03d1e1534adff2",
+        "version" : "0.3.0"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/ArchiveKit",
       "state" : {
-        "revision" : "62ccdcfe4ee4adfd050830037da69e72800638ec",
-        "version" : "0.2.0"
+        "revision" : "37017133f59a73b818bdf98ee3b450c3b48e0416",
+        "version" : "0.3.0"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/DownloadKit",
       "state" : {
-        "revision" : "1bec6f0895d08698a27b515ecbacbfb0b4010e47",
-        "version" : "0.2.0"
+        "revision" : "6252c3a027de01eb07a0c13888a45eb05809159e",
+        "version" : "0.3.0"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/FileKit",
       "state" : {
-        "revision" : "ee1373e2d4c541ef5d556cff817a3aed4dd9ad3c",
-        "version" : "0.2.0"
+        "revision" : "a1d2ddaa4ab56289324d0982d44b2c85932fec96",
+        "version" : "0.3.0"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/GBALauncherKit",
       "state" : {
-        "revision" : "afb5cda76d2512d82a68ce1d47486055b73af4c5",
-        "version" : "0.2.0"
+        "revision" : "343ef3be518e7f504b4521e2ceb35e5fcb356634",
+        "version" : "0.3.0"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/LauncherKit",
       "state" : {
-        "revision" : "4f960b5bb288f6912bb8aa087aaa57f5c0ff4450",
-        "version" : "0.3.0"
+        "revision" : "83ff3a3133c4895acd215df32355160e8f5751d7",
+        "version" : "0.4.0"
       }
     },
     {
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/LogKit",
       "state" : {
-        "revision" : "0f7ee59ae05dc81eed6bef56b4d910fd8b83e97f",
-        "version" : "0.6.0"
+        "revision" : "f4128898bb08cec6ad2e102c141073a4f17b61c1",
+        "version" : "0.7.0"
       }
     },
     {
@@ -87,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/ProcessKit",
       "state" : {
-        "revision" : "9ef3d31ebc3da74f041ea805187cda085ba90e46",
-        "version" : "0.2.2"
+        "revision" : "2b02ec8881bfa9e9c2adda29c9d6131e970cb16d",
+        "version" : "0.3.0"
       }
     },
     {
@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/ShaderKit",
       "state" : {
-        "revision" : "3d8da7b8598245cabc05813cc9637fb728e121c5",
-        "version" : "0.1.0"
+        "revision" : "5e24a56731827f84d5c944db602ae0213ece21ec",
+        "version" : "0.2.0"
       }
     },
     {
