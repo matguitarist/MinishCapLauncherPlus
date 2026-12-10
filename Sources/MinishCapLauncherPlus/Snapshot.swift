@@ -117,7 +117,7 @@ enum Snapshot {
             }, hide: { model.playFailure = nil })
             // S-048: signed in to RetroAchievements, with made-up achievements and placeholder badges.
             if run.wantsAny(["play-achievements", "achievements-sheet", "settings"]) {
-                model.achievements.showSample()
+                model.achievements.showSample(Achievements.sample)
                 await run.shoot("play-achievements", settle: .seconds(0.8), show: { model.sidebar = .minishCap })
                 if run.wants("achievements-sheet") {
                     model.sidebar = .minishCap

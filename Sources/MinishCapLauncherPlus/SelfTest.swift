@@ -350,10 +350,10 @@ extension SelfTest {
               achievements.store.account == nil && achievements.progress.isEmpty)
         await achievements.refresh(.minishCap, force: true)
         check("signed out, nothing is asked of retroachievements.org", achievements.progress.isEmpty && achievements.failure.isEmpty)
-        achievements.showSample()
+        achievements.showSample(Achievements.sample)
         check("signed in, each game shows its achievements", achievements.store.username == "Player"
               && Game.allCases.allSatisfy { achievements.progress[$0]?.unlockedCount == 2 })
-        achievements.forgetSample()
+        achievements.reset()
         check("Sign Out forgets the account and the achievements", achievements.store.account == nil && achievements.progress.isEmpty)
 
         let profile = Profile(name: "Imported", gameVersion: "2026.12.02", game: .minishCap)

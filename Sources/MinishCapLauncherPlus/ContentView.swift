@@ -240,9 +240,7 @@ struct ProfileSummary: View {
         .sheet(item: $model.logSheet) { item in
             GameLogSheet(log: item.log, profileName: item.profileName, parser: GameReport.parser)
         }
-        .sheet(item: Bindable(model.achievements).shown) { game in
-            AchievementsSheet(game: game)
-        }
+        .achievementsSheet(model.achievements, appearance: Achievements.appearance, words: Achievements.words)
         .onChange(of: model.lastGameFailure) { _, failure in
             if failure != nil { AccessibilityNotification.Announcement(String(localized: "The game stopped unexpectedly")).post() }
         }
