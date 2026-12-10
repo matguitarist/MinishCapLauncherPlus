@@ -198,7 +198,7 @@ extension SelfTest {
         model.showGameLog()
         check("Show Log opens the run's log", model.logSheet?.log == model.lastGameFailure?.log && model.logSheet != nil)
         model.logSheet = nil
-        if let zip = model.reportProblem(reveal: false) {
+        if let zip = await model.reportProblem(reveal: false) {
             let names = Self.zipNames(zip)
             check("Report a Problem saves a zip with the log and about.txt, never the ROM",
                   names.contains("about.txt") && names.contains { $0.hasSuffix(".log") }
@@ -421,9 +421,16 @@ extension SelfTest {
             check("the Play page goes back to another profile", model.currentProfile != nil)
         }
         let folder = original.folder, id = original.uuid
+        // Saves kept earlier the same minute under the same name must survive (LauncherKit 0.4).
+        let earlier = DataFolder.keptSaves.appending(path: ProfileName.dated(original.name, date: .now), directoryHint: .isDirectory)
+        try? fm.createDirectory(at: earlier, withIntermediateDirectories: true)
+        try? Data("earlier".utf8).write(to: earlier.appending(path: "earlier.txt"))
         model.delete(original, keepSaves: true)
         var keptFolder: URL?
         if case .kept(_, let folder) = model.profileMessage { keptFolder = folder }
+        check("Keep Saves leaves saves kept earlier under the same name alone",
+              fm.fileExists(atPath: earlier.appending(path: "earlier.txt").path) && keptFolder != nil && keptFolder != earlier, keptFolder?.path ?? "none")
+        try? fm.removeItem(at: earlier)
         check("Delete, Keep Saves moves the saves and settings to Kept Saves",
               keptFolder.map { fm.fileExists(atPath: $0.appending(path: "saves/save.srm").path) && fm.fileExists(atPath: $0.appending(path: "config.ini").path) } == true
               && keptFolder?.deletingLastPathComponent().lastPathComponent == "Kept Saves", keptFolder?.path ?? "none")

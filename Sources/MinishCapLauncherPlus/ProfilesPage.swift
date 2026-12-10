@@ -69,12 +69,12 @@ extension AppModel {
         if keepSaves, ProfileFiles(.gba).hasSaves(game: profile.gameFolder) {
             let kept = DataFolder.keptSaves.appending(path: ProfileName.dated(name, date: .now), directoryHint: .isDirectory)
             do {
-                try? fm.removeItem(at: kept)
-                try ProfileFiles(.gba).keepSaves(game: profile.gameFolder, in: kept)
+                // A folder of the same name (saves kept the same minute) is left alone: this one is "… 2".
+                let folder = try ProfileFiles(.gba).keepSaves(game: profile.gameFolder, in: kept)
                 // Its backups go with the kept saves (S-033).
                 let backups = DataFolder.backups(for: profile.uuid)
-                if fm.fileExists(atPath: backups.path) { try? fm.moveItem(at: backups, to: kept.appending(path: "Backups", directoryHint: .isDirectory)) }
-                profileMessage = .kept(name: name, folder: kept)
+                if fm.fileExists(atPath: backups.path) { try? fm.moveItem(at: backups, to: folder.appending(path: "Backups", directoryHint: .isDirectory)) }
+                profileMessage = .kept(name: name, folder: folder)
             } catch {
                 log.post(.error, "Unable to keep the saves of \(name): \(error.localizedDescription)", source: "Profiles")
                 profileMessage = .failed(String(localized: "Unable to keep the saves of \(name). Nothing was deleted."))

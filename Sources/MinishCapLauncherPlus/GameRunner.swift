@@ -185,7 +185,7 @@ extension AppModel {
 
     /// Report a Problem: the game's log, diagnostics and coverage report, zipped, then shown in Finder.
     @discardableResult
-    func reportProblem(reveal: Bool = true) -> URL? {
+    func reportProblem(reveal: Bool = true) async -> URL? {
         guard let failure = lastGameFailure else { return nil }
         let profile = currentProfile
         let files = GameReport.files(game: failure.gameFolder, sessionLog: failure.log, pid: failure.pid)
@@ -204,7 +204,8 @@ extension AppModel {
         let folder = Self.reportFolder
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         do {
-            let zip = try GameReport.makeZip(files: files, about: about, in: folder, port: profile?.game.port ?? activeGame.port)
+            // Off the main actor, so the window stays live while zip runs.
+            let zip = try await GameReport.zipReport(files: files, about: about, in: folder, port: profile?.game.port ?? activeGame.port)
             log.post(.info, "Saved a problem report with \(files.count) files: \(zip.path)", source: "Report")
             if reveal { NSWorkspace.shared.activateFileViewerSelecting([zip]) }
             reportError = nil

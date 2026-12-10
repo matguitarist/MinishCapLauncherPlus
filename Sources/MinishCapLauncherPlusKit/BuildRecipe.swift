@@ -1,12 +1,12 @@
 import Foundation
 
 extension BuildRecipe {
-    /// The Minish Cap's recipe in this version of the launcher. Tested 2026-12-03 on Apple silicon: built
+    /// The Minish Cap's recipe in this version of the launcher (2026.12.09: GBALauncherKit 0.3's patch text). Tested 2026-12-03 on Apple silicon: built
     /// with Apple clang against gbarecomp 63af0ae, 10,000 frames headless FULLY_STATIC with gbarecomp's BIOS
     /// HLE, to the title screen and its attract loop (docs/research/minish-cap.md).
     public static let minishCap = BuildRecipe(
         game: .minishCap,
-        version: "2026.12.03",
+        version: "2026.12.09",
         sources: [
             Source(name: "MinishCapRecomp", repository: URL(string: "https://github.com/mstan/MinishCapRecomp")!, commit: "47e8dd5a1998661fbd7b4e13efeae01ffb07278d", path: ""),
         ] + gbarecompSources.map { $0.name == "recomp-ui" ? minishCapUI : $0 },

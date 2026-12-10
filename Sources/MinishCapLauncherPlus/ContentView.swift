@@ -306,7 +306,7 @@ struct FailureBanner: View {
             HStack(spacing: Space.md) {
                 Button("Show Log") { model.showGameLog() }
                     .help("Read what the game wrote before it stopped")
-                Button("Report a Problem") { model.reportProblem() }
+                Button("Report a Problem") { Task { await model.reportProblem() } }
                     .help("Save the log and the game's diagnostics to a zip on your Desktop, without your ROM")
             }
             .padding(.leading, Space.xxl)

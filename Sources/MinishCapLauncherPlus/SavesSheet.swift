@@ -109,7 +109,7 @@ extension AppModel {
         let scoped = file.startAccessingSecurityScopedResource()
         defer { if scoped { file.stopAccessingSecurityScopedResource() } }
         let data: Data
-        do throws(SaveImport.Problem) { data = try SaveImport.read(file, size: profile.game.saveSize) } catch {
+        do throws(SaveImport.Problem) { data = try SaveImport.read(file, for: profile.game) } catch {
             log.post(.warning, "Import save \(file.path): \(error)", source: "Backups")
             backupError = error.message
             return false
