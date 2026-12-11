@@ -200,6 +200,7 @@ struct RebuildBanner: View {
 struct ProfileSummary: View {
     @Environment(AppModel.self) private var model
     let profile: Profile
+    @State private var showInstalledNotes = false
 
     var body: some View {
         @Bindable var model = model
@@ -248,12 +249,28 @@ struct ProfileSummary: View {
                 }
                 HStack(spacing: Space.lg) {
                     Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([profile.gameFolder]) }
+                    Button("What's New") { showInstalledNotes = true }
+                        .help("See what changed in this build")
                     if let manual = model.gameArt[profile.game]?.manual {
                         Button("Manual") { NSWorkspace.shared.open(manual) }
                             .help("Open the game's manual from your media folder")
                     }
                 }
                 .buttonStyle(.borderless)
+                .sheet(isPresented: $showInstalledNotes) {
+                    let versions: [VersionChanges] = {
+                        if profile.gameVersion.hasPrefix("upstream-"), let changes = model.upstreamStates[profile.game]?.changes {
+                            return [changes, profile.game.recipe.recipeChanges]
+                        }
+                        return [profile.game.recipe.recipeChanges]
+                    }()
+                    WhatsNewSheet(
+                        title: String(localized: "What's New in \(profile.game.name) \(profile.gameVersion)"),
+                        versions: versions,
+                        repo: profile.game.recipe.upstream,
+                        accentText: Palette.accentText
+                    )
+                }
                 UpdateCheckStatus(
                     isChecking: model.checkingUpstream,
                     error: model.upstreamCheckError,

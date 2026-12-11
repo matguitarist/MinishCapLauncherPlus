@@ -3611,6 +3611,16 @@
         }
       }
     },
+    "See what changed in this build": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir ce qui a changé dans cette version"
+          }
+        }
+      }
+    },
     "Select": {
       "localizations": {
         "fr": {
