@@ -16,7 +16,13 @@ extension BuildRecipe {
             Patch(name: "metal-effects", diff: metalEffects),
         ],
         generatorArguments: ["--config", "symbols/minishcap.toml", "--config", "symbols/minishcap_reviewed.toml"],
-        generatedFolder: "generated"
+        generatedFolder: "generated",
+        notes: """
+        - Adds Metal display effects (Handheld LCD, CRT, Rounded pixels) in Settings › Effects.
+        - Adds customizable controller button bindings in Settings › Controls.
+        - Aligns shared GBA patches with GBALauncherKit.
+        - Keeps your saves and settings when rebuilding.
+        """
     )
 
     /// The title's own pin of recomp-ui, 321 commits past the one the Metroids use.

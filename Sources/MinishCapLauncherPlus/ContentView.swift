@@ -147,6 +147,7 @@ struct ScrollsWhenTall: ViewModifier {
 struct RebuildBanner: View {
     @Environment(AppModel.self) private var model
     let profile: Profile
+    @State private var showNotes = false
 
     /// What the newer recipe brings to this profile.
     private var reason: String {
@@ -172,6 +173,7 @@ struct RebuildBanner: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: Space.lg)
+            Button("What's New") { showNotes = true }
             Button("Rebuild") { model.startInstall(rebuilding: profile) }
                 .disabled(model.rom(for: profile.game) == nil)
                 .help(model.rom(for: profile.game) == nil ? String(localized: "Choose the ROM first") : String(localized: "Build the game again into this profile"))
@@ -179,6 +181,18 @@ struct RebuildBanner: View {
         .padding(Space.lg)
         .frame(maxWidth: 560)
         .cardBackground(Radius.banner)
+        .sheet(isPresented: $showNotes) {
+            WhatsNewSheet(
+                title: String(localized: "What's New in \(profile.game.name) \(profile.game.recipe.version)"),
+                installedVersion: profile.gameVersion,
+                versions: [profile.game.recipe.recipeChanges],
+                repo: profile.game.recipe.upstream,
+                accentText: Palette.accentText,
+                onUpdate: (model.rom(for: profile.game) == nil || model.isPlaying || model.install != nil)
+                    ? nil
+                    : { model.startInstall(rebuilding: profile) }
+            )
+        }
     }
 }
 
@@ -211,7 +225,8 @@ struct ProfileSummary: View {
             }
             if profile.gameVersion != profile.game.recipe.version && !profile.gameVersion.hasPrefix("upstream-"), !model.isPlaying, model.install == nil {
                 RebuildBanner(profile: profile)
-            } else if let upstream = model.upstreamStates[profile.game], model.hasUpstreamUpdate(for: profile), !model.isPlaying, model.install == nil {
+            }
+            if let upstream = model.upstreamStates[profile.game], model.hasUpstreamUpdate(for: profile), !model.isPlaying, model.install == nil {
                 UpstreamUpdateView(profile: profile, upstream: upstream)
             }
             playControls
