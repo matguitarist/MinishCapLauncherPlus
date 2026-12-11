@@ -83,6 +83,8 @@ nonisolated enum DataFolder {
 
     /// One folder per profile: `<id>/game/` and `<id>/profile.json`.
     static var profiles: URL { url.appending(path: "Profiles", directoryHint: .isDirectory) }
+    static var upstreamCache: URL { url.appending(path: "Caches/upstream-update.json") }
+    static var changelogCache: URL { url.appending(path: "Caches/changelog-cache.json") }
 
     /// Where a zipped ROM is unpacked for one run or build (S-005), private to this user (mode 700).
     /// In ~/Library/Caches, never next to the profiles or the player's ROM; emptied at launch.
@@ -181,9 +183,10 @@ extension ProfileBuilder.Failure {
 extension AppModel {
     /// Builds the game from the player's ROM (S-002, S-003), then sets it up as a new profile (S-004).
     /// `target`: rebuild that profile in place (S-031), keeping its saves and settings; nil makes a new profile.
-    func startInstall(rebuilding target: Profile? = nil) {
+    func startInstall(rebuilding target: Profile? = nil, upstreamCommit: String? = nil) {
         guard installTask == nil, !isPlaying, let source = target.map({ rom(for: $0.game) }) ?? rom else { return }
-        let recipe = source.game.recipe
+        let baseRecipe = source.game.recipe
+        let recipe = upstreamCommit.map { baseRecipe.withTitleCommit($0) } ?? baseRecipe
         install = InstallState(game: recipe.game, version: recipe.version)
         log.post(.info, "Building \(recipe.executable), recipe \(recipe.version)", source: "Build")
         let cancel = Shell.CancelFlag()

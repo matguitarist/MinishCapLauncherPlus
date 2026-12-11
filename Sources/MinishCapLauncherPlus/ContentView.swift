@@ -117,6 +117,16 @@ struct PlayPage: View {
             if let backdrop = model.gameArt[game]?.backdrop { ArtBackdrop(url: backdrop) }
         }
         .navigationTitle(game.name)
+        .toolbar {
+            ToolbarItem {
+                Button("Check for a New Version", systemImage: "arrow.clockwise") {
+                    Task { await model.checkForUpstreamUpdate(force: true) }
+                }
+                .keyboardShortcut("r", modifiers: .command)
+                .help("Look for newer upstream commits of \(game.recipe.title.name) (⌘R)")
+                .disabled(model.checkingUpstream || model.install != nil)
+            }
+        }
     }
 }
 
@@ -199,8 +209,10 @@ struct ProfileSummary: View {
                 Text("\(profile.game.port), built \(profile.gameVersion)")
                     .foregroundStyle(.secondary)
             }
-            if profile.gameVersion != profile.game.recipe.version, !model.isPlaying, model.install == nil {
+            if profile.gameVersion != profile.game.recipe.version && !profile.gameVersion.hasPrefix("upstream-"), !model.isPlaying, model.install == nil {
                 RebuildBanner(profile: profile)
+            } else if let upstream = model.upstreamStates[profile.game], model.hasUpstreamUpdate(for: profile), !model.isPlaying, model.install == nil {
+                UpstreamUpdateView(profile: profile, upstream: upstream)
             }
             playControls
             VStack(spacing: Space.sm) {
@@ -227,6 +239,12 @@ struct ProfileSummary: View {
                     }
                 }
                 .buttonStyle(.borderless)
+                UpdateCheckStatus(
+                    isChecking: model.checkingUpstream,
+                    error: model.upstreamCheckError,
+                    lastChecked: model.upstreamStates[profile.game]?.checkedAt,
+                    updateAvailable: model.hasUpstreamUpdate(for: profile)
+                )
             }
         }
         .padding(Space.section)
