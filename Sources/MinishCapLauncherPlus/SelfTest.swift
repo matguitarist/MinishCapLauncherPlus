@@ -331,6 +331,19 @@ extension SelfTest {
         let keybinds = (try? String(contentsOf: GameSettingsFiles.keybinds(game: profile.gameFolder), encoding: .utf8)) ?? ""
         check("keys and shortcuts are written where the game reads them",
               keybinds.contains("a      = Space") && ControlSettings.read(game: profile.gameFolder) == controls, keybinds)
+        // Each controller keeps its own buttons, and the game gets those of the one in use.
+        let stadia = ConnectedController(name: "Stadia Controller"), pro = ConnectedController(name: "Pro Controller")
+        var mappings = PadMappings.read(game: profile.gameFolder)
+        mappings[stadia].sources.trade("b", to: .a, unassigned: "none")
+        do {
+            try mappings.write(game: profile.gameFolder, controller: stadia)
+            let swapped = PadMapping.read(game: profile.gameFolder).sources
+            check("swapping A and B on one controller reaches the game", swapped[.a] == "b" && swapped[.b] == "a", "\(swapped)")
+            try PadMappings.prepareLaunch(game: profile.gameFolder, controller: pro)
+            check("another controller starts with its own buttons", PadMapping.read(game: profile.gameFolder) == PadMapping())
+        } catch {
+            check("each controller's buttons are saved", false, error.localizedDescription)
+        }
     }
 
     /// S-043: art is found in the media folder and read in place; S-044: an emulator save is offered and imported.

@@ -6,6 +6,7 @@ import SwiftUI
 extension AppModel {
     static let showsArtKey = "showsGameArt"
     static let artFolderKey = "gameArtFolder"
+    static let controllerIconsKey = "controllerIcons"
 
     /// Where to look: the folder the player chose, then the usual front-end folders. Test and snapshot
     /// runs look only at their own placeholder art, never at the owner's.

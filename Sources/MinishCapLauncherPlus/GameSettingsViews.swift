@@ -254,18 +254,26 @@ struct SoundSettingsView: View {
 enum ControlTarget: Equatable {
     case button(GBAButton)
     case hotkey(GameHotkey)
+    /// A press on a controller; ControllerButtonPicker hears it.
+    case pad(GBAButton)
 }
 
 /// Settings › Controls (S-012): player 1's keys, the controller's layout, and the game's shortcuts.
 struct ControlsSettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var settings = ControlSettings()
-    @State private var pad = PadMapping()
+    @State private var mappings = PadMappings()
     @State private var loadedFor: UUID?
     @State private var saveError: String?
-    @State private var controllers = ControllerMonitor.forSettings()
     @State private var listening: ControlTarget?
     @State private var monitor: Any?
+
+    private var controllers: ControllerMonitor { model.controllers }
+    /// The buttons of the controller in use: each model keeps its own.
+    private var pad: PadMapping {
+        get { mappings[controllers.current] }
+        nonmutating set { mappings[controllers.current] = newValue }
+    }
 
     var body: some View {
         SettingsGamePicker()
@@ -276,7 +284,7 @@ struct ControlsSettingsView: View {
                     guard loadedFor == profile.uuid, old != new else { return }
                     save(profile)
                 }
-                .onChange(of: pad) { old, new in
+                .onChange(of: mappings) { old, new in
                     guard loadedFor == profile.uuid, old != new else { return }
                     save(profile)
                 }
@@ -333,16 +341,21 @@ struct ControlsSettingsView: View {
         } header: {
             Text("Player 1")
         } footer: {
-            if controllers.current != nil {
-                Text("Press a button or push the left stick on your controller to see what it does here.")
-            }
             if padEditable {
-                Text("Click a key, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.")
+                Text("Click a key or a controller button, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.")
             } else {
                 Text("Click a key, then press the new one. The keyboard and a controller work at the same time. To change the controller's buttons, build the game again from its page: builds before 2026.12.02.2 have them fixed.")
             }
         }
         .disabled(model.isPlaying)
+        Section {
+            ConnectedControllersList(controllers, accent: Palette.accent)
+            ControllerIconsPicker(selection: Bindable(model).controllerIcons)
+        } header: {
+            Text("Controllers")
+        } footer: {
+            Text("Each kind of controller keeps its own buttons. The game uses those of the one you used last when it starts.")
+        }
         Section {
             ForEach(GameHotkey.allCases) { hotkey in
                 LabeledContent(hotkey.title) { hotkeyCell(hotkey) }
@@ -362,8 +375,8 @@ struct ControlsSettingsView: View {
     }
 
     private var connected: String {
-        let names = controllers.controllers.map { $0.name ?? String(localized: "Controller") }
-        return names.isEmpty ? String(localized: "None connected") : names.formatted(.list(type: .and))
+        guard let current = controllers.current else { return String(localized: "None connected") }
+        return current.name ?? String(localized: "Controller")
     }
 
     // MARK: Controller
@@ -374,26 +387,29 @@ struct ControlsSettingsView: View {
     }
 
     @ViewBuilder private func padCell(_ button: GBAButton) -> some View {
+        let source = (padEditable ? pad.sources[button] : PadMapping.defaults[button]) ?? "none"
         if padEditable {
-            Picker(button.title, selection: Binding { pad.sources[button] ?? "none" } set: { pad.sources[button] = $0 }) {
-                ForEach(PadMapping.choices, id: \.self) { source in
-                    padLabel(source).tag(source)
-                }
-                if let value = pad.sources[button], !PadMapping.choices.contains(value) {
-                    Text("Other (\(value))").tag(value)
-                }
-            }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .buttonStyle(.bordered)
-            .modifier(PressedHighlight(isPressed: isPressed(button)))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityLabel(Text("Controller button for \(button.title)"))
-        } else {
-            padLabel(PadMapping.defaults[button] ?? "none")
+            ControllerButtonPicker(String(localized: "Controller button for \(button.title)"),
+                                   selection: Binding { controllerButton(source) } set: { assign($0, to: button) },
+                                   isListening: Binding { listening == .pad(button) } set: { listening = $0 ? .pad(button) : nil },
+                                   monitor: controllers, choices: PadMapping.choices.compactMap(controllerButton),
+                                   unknown: source == "none" ? nil : String(localized: "Other (\(source))"))
+                .pressedHighlight(isPressed(button), accent: Palette.accent, cornerRadius: Radius.control)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else if let known = controllerButton(source) {
+            ControllerButtonLabel(known, on: controllers.iconFamily)
                 .foregroundStyle(.secondary)
-                .modifier(PressedHighlight(isPressed: isPressed(button)))
+                .pressedHighlight(isPressed(button), accent: Palette.accent, cornerRadius: Radius.control)
         }
+    }
+
+    private func controllerButton(_ source: String) -> ControllerButton? {
+        ControllerButton(sdlSource: source, on: controllers.layoutFamily)
+    }
+
+    /// The button that had the new one gets this one's old one, so one press never does two things.
+    private func assign(_ new: ControllerButton?, to button: GBAButton) {
+        pad.sources.trade(new?.sdlSource(on: controllers.layoutFamily) ?? "none", to: button, unassigned: "none")
     }
 
     /// Whether the controller button that plays `button` is held down now.
@@ -401,17 +417,7 @@ struct ControlsSettingsView: View {
         // The game's second source for each direction is the left stick (up2, down2… in input.ini).
         if padEditable, let direction = button.direction, controllers.leftStick.contains(direction) { return true }
         let source = (padEditable ? pad.sources[button] : PadMapping.defaults[button]) ?? "none"
-        return ControllerButton(sdlSource: source, on: controllers.current?.family).map(controllers.pressed.contains) ?? false
-    }
-
-    /// The button as it looks on the controller in use, or by where it sits when none is connected.
-    @ViewBuilder private func padLabel(_ source: String) -> some View {
-        let family = controllers.current?.family
-        if let button = ControllerButton(sdlSource: source, on: family) {
-            ControllerButtonLabel(button, on: family)
-        } else {
-            Text("Not set")
-        }
+        return controllerButton(source).map(controllers.pressed.contains) ?? false
     }
 
     // MARK: Keyboard
@@ -485,6 +491,7 @@ struct ControlsSettingsView: View {
                 return nil
             }
             switch target {
+            case .pad: break
             case .button(let button):
                 if event.type == .flagsChanged {
                     // A modifier counts when it goes down, not when it's released.
@@ -531,7 +538,7 @@ struct ControlsSettingsView: View {
         loadedFor = nil
         listening = nil
         settings = ControlSettings.read(game: profile.gameFolder)
-        pad = PadMapping.read(game: profile.gameFolder)
+        mappings = PadMappings.read(game: profile.gameFolder)
         saveError = nil
         loadedFor = profile.uuid
     }
@@ -540,7 +547,10 @@ struct ControlsSettingsView: View {
         guard !model.isPlaying else { return }
         do {
             try settings.write(game: profile.gameFolder)
-            if padEditable { try pad.write(game: profile.gameFolder) }
+            // Only a real change: showing the page must not make the file.
+            if padEditable, mappings != PadMappings.read(game: profile.gameFolder) {
+                try mappings.write(game: profile.gameFolder, controller: controllers.current)
+            }
             saveError = nil
         } catch {
             saveError = String(localized: "Unable to save the controls: \(error.localizedDescription)")
@@ -641,27 +651,16 @@ enum KeyTitle {
     }
 }
 
-/// The accent color behind a controller button while it's held down.
-private struct PressedHighlight: ViewModifier {
-    let isPressed: Bool
-
-    func body(content: Content) -> some View {
-        content.background {
-            if isPressed {
-                RoundedRectangle(cornerRadius: Radius.control, style: .continuous).fill(Palette.accent.opacity(0.3))
-                    .strokeBorder(Palette.accent)
-            }
-        }
-    }
-}
-
 extension ControllerMonitor {
-    /// The real controllers, or the made-up one a snapshot asks for (APP_SNAPSHOT_CONTROLLER="Pro Controller"),
-    /// with buttons held down (APP_SNAPSHOT_PRESSED=right,l1).
-    static func forSettings() -> ControllerMonitor {
+    /// The real controllers, or the made-up ones a snapshot asks for (APP_SNAPSHOT_CONTROLLER="Pro Controller;Stadia
+    /// Controller", the first in use), with buttons held down (APP_SNAPSHOT_PRESSED=right,l1).
+    static func forApp() -> ControllerMonitor {
         let environment = ProcessInfo.processInfo.environment
-        guard environment["APP_SNAPSHOT"] != nil, let name = environment["APP_SNAPSHOT_CONTROLLER"] else { return ControllerMonitor() }
+        guard environment["APP_SNAPSHOT"] != nil, let names = environment["APP_SNAPSHOT_CONTROLLER"] else { return ControllerMonitor() }
         let pressed = (environment["APP_SNAPSHOT_PRESSED"] ?? "").split(separator: ",").compactMap { ControllerButton(rawValue: String($0)) }
-        return ControllerMonitor(sample: name.isEmpty ? [] : [ConnectedController(name: name)], pressed: Set(pressed))
+        let levels = [0.76, 0.12]
+        return ControllerMonitor(sample: names.split(separator: ";").enumerated().map { index, name in
+            ConnectedController(name: String(name), battery: ControllerBattery(level: levels[index % levels.count]))
+        }, pressed: Set(pressed))
     }
 }

@@ -991,12 +991,12 @@
         }
       }
     },
-    "Click a key, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.": {
+    "Click a key or a controller button, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur une touche, puis appuyez sur la nouvelle. Le clavier et une manette fonctionnent en même temps, et le stick gauche se déplace comme la croix directionnelle."
+            "value": "Cliquez sur une touche ou un bouton de la manette, puis appuyez sur le nouveau. Le clavier et une manette fonctionnent en même temps, et le stick gauche se déplace comme la croix directionnelle."
           }
         }
       }
@@ -1107,6 +1107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Icônes de manette : Universal Dynamic Input (CC0)"
+          }
+        }
+      }
+    },
+    "Controllers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manettes"
           }
         }
       }
@@ -1277,6 +1287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La licence de chaque filtre est en tête de ses fichiers"
+          }
+        }
+      }
+    },
+    "Each kind of controller keeps its own buttons. The game uses those of the one you used last when it starts.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque modèle de manette garde ses propres boutons. Au démarrage, le jeu prend ceux de la dernière manette utilisée."
           }
         }
       }
@@ -2797,16 +2817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "En jeu…"
-          }
-        }
-      }
-    },
-    "Press a button or push the left stick on your controller to see what it does here.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appuyez sur un bouton de la manette ou poussez le stick gauche pour voir ici ce qu’il fait."
           }
         }
       }

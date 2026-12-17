@@ -1,5 +1,5 @@
 {
-  "originHash" : "93e6668f84ffbc2abd50d75242705c1090f1562dc52dbc86cf2bbbaf15e087f0",
+  "originHash" : "f1684e699fb824f12567e53ad0830e683925211c74f19323d568434595b1aed0",
   "pins" : [
     {
       "identity" : "achievementskit",
@@ -38,15 +38,6 @@
       }
     },
     {
-      "identity" : "controllerkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/matguitarist/ControllerKit",
-      "state" : {
-        "revision" : "dbe85eaa7f391de5f902277f230d43407204442c",
-        "version" : "0.2.0"
-      }
-    },
-    {
       "identity" : "downloadkit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/DownloadKit",
@@ -62,15 +53,6 @@
       "state" : {
         "revision" : "a1d2ddaa4ab56289324d0982d44b2c85932fec96",
         "version" : "0.3.0"
-      }
-    },
-    {
-      "identity" : "gbalauncherkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/matguitarist/GBALauncherKit",
-      "state" : {
-        "revision" : "d8425f7569dc00f5ef6fce483eb16d1ebac79f55",
-        "version" : "0.4.2"
       }
     },
     {

@@ -1,6 +1,7 @@
 import AppKit
 import AppShellUpdates
 import AppTestKit
+import ControllerKit
 import FileKit
 import LogKit
 import LogKitUI
@@ -132,6 +133,15 @@ final class AppModel {
         }
     }
     var settingsTab: SettingsTab = .general
+    /// The connected controllers, for Settings › Controls and for the buttons a game starts with.
+    let controllers = ControllerMonitor.forApp()
+    /// The button icons the player chose; nil follows the controller.
+    var controllerIcons: ControllerFamily? = Store.isOverridden ? nil : UserDefaults.standard.string(forKey: AppModel.controllerIconsKey).flatMap(ControllerFamily.init) {
+        didSet {
+            controllers.chosenIcons = controllerIcons
+            if !Store.isOverridden { UserDefaults.standard.set(controllerIcons?.rawValue, forKey: AppModel.controllerIconsKey) }
+        }
+    }
     var language = AppLanguage.current {
         didSet { language.apply() }
     }
@@ -232,6 +242,7 @@ final class AppModel {
         self.container = container
         logViewer = LogViewerModel(store: Store.log)
         for game in Game.allCases where rom(for: game) != nil { welcomeStates[game] = .ready }
+        controllers.chosenIcons = controllerIcons
         if !Store.isOverridden {
             Task { await checkForUpstreamUpdate() }
         }
