@@ -322,6 +322,10 @@ struct ControlsSettingsView: View {
             }
             .tint(.primary)
             HStack {
+                if padEditable {
+                    Button("Swap A and B") { (pad.sources[.a], pad.sources[.b]) = (pad.sources[.b], pad.sources[.a]) }
+                        .help("Trades the controller's buttons for A and B. On a Game Boy Advance, A is on the right.")
+                }
                 Spacer()
                 Button("Restore Defaults") { settings.keys = ControlSettings.defaultKeys; pad = PadMapping() }
                     .disabled(settings.keys == ControlSettings.defaultKeys && pad == PadMapping())
@@ -330,7 +334,7 @@ struct ControlsSettingsView: View {
             Text("Player 1")
         } footer: {
             if controllers.current != nil {
-                Text("Press a button on your controller to see what it does here.")
+                Text("Press a button or push the left stick on your controller to see what it does here.")
             }
             if padEditable {
                 Text("Click a key, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.")
@@ -394,6 +398,8 @@ struct ControlsSettingsView: View {
 
     /// Whether the controller button that plays `button` is held down now.
     private func isPressed(_ button: GBAButton) -> Bool {
+        // The game's second source for each direction is the left stick (up2, down2… in input.ini).
+        if padEditable, let direction = button.direction, controllers.leftStick.contains(direction) { return true }
         let source = (padEditable ? pad.sources[button] : PadMapping.defaults[button]) ?? "none"
         return ControllerButton(sdlSource: source, on: controllers.current?.family).map(controllers.pressed.contains) ?? false
     }
@@ -553,6 +559,17 @@ extension GBAButton {
         case .start: String(localized: "Start")
         case .select: String(localized: "Select")
         case .a, .b, .l, .r: name
+        }
+    }
+
+    /// The d-pad direction this is, if it's one.
+    var direction: ControllerButton? {
+        switch self {
+        case .up: .dpadUp
+        case .down: .dpadDown
+        case .left: .dpadLeft
+        case .right: .dpadRight
+        case .a, .b, .l, .r, .start, .select: nil
         }
     }
 

@@ -2801,12 +2801,12 @@
         }
       }
     },
-    "Press a button on your controller to see what it does here.": {
+    "Press a button or push the left stick on your controller to see what it does here.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appuyez sur un bouton de la manette pour voir ici ce qu’il fait."
+            "value": "Appuyez sur un bouton de la manette ou poussez le stick gauche pour voir ici ce qu’il fait."
           }
         }
       }
@@ -3751,6 +3751,16 @@
         }
       }
     },
+    "Swap A and B": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverser A et B"
+          }
+        }
+      }
+    },
     "Switch item": {
       "localizations": {
         "fr": {
@@ -4347,6 +4357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce zip ne contient aucune sauvegarde de jeu."
+          }
+        }
+      }
+    },
+    "Trades the controller's buttons for A and B. On a Game Boy Advance, A is on the right.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange les boutons de la manette pour A et B. Sur la Game Boy Advance, A est à droite."
           }
         }
       }
