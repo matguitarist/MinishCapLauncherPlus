@@ -281,7 +281,8 @@ struct ControlsSettingsView: View {
                     save(profile)
                 }
                 .onChange(of: listening) { _, target in target == nil ? stopListening() : startListening() }
-                .onDisappear { listening = nil }
+                .onAppear { controllers.startWatchingPresses() }
+                .onDisappear { listening = nil; controllers.stopWatchingPresses() }
         } else {
             NotInstalledSection()
         }
@@ -308,6 +309,7 @@ struct ControlsSettingsView: View {
                     GridRow(alignment: .firstTextBaseline) {
                         HStack(spacing: Space.xs) {
                             Text(button.title)
+                                .foregroundStyle(isPressed(button) ? AnyShapeStyle(Palette.accentText) : AnyShapeStyle(.primary))
                             if let action = button.action {
                                 Text(action).foregroundStyle(.secondary)
                             }
@@ -327,6 +329,9 @@ struct ControlsSettingsView: View {
         } header: {
             Text("Player 1")
         } footer: {
+            if controllers.current != nil {
+                Text("Press a button on your controller to see what it does here.")
+            }
             if padEditable {
                 Text("Click a key, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.")
             } else {
@@ -377,12 +382,20 @@ struct ControlsSettingsView: View {
             .labelsHidden()
             .pickerStyle(.menu)
             .buttonStyle(.bordered)
+            .modifier(PressedHighlight(isPressed: isPressed(button)))
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(Text("Controller button for \(button.title)"))
         } else {
             padLabel(PadMapping.defaults[button] ?? "none")
                 .foregroundStyle(.secondary)
+                .modifier(PressedHighlight(isPressed: isPressed(button)))
         }
+    }
+
+    /// Whether the controller button that plays `button` is held down now.
+    private func isPressed(_ button: GBAButton) -> Bool {
+        let source = (padEditable ? pad.sources[button] : PadMapping.defaults[button]) ?? "none"
+        return ControllerButton(sdlSource: source, on: controllers.current?.family).map(controllers.pressed.contains) ?? false
     }
 
     /// The button as it looks on the controller in use, or by where it sits when none is connected.
@@ -611,11 +624,27 @@ enum KeyTitle {
     }
 }
 
+/// The accent color behind a controller button while it's held down.
+private struct PressedHighlight: ViewModifier {
+    let isPressed: Bool
+
+    func body(content: Content) -> some View {
+        content.background {
+            if isPressed {
+                RoundedRectangle(cornerRadius: Radius.control, style: .continuous).fill(Palette.accent.opacity(0.3))
+                    .strokeBorder(Palette.accent)
+            }
+        }
+    }
+}
+
 extension ControllerMonitor {
-    /// The real controllers, or the made-up one a snapshot asks for (APP_SNAPSHOT_CONTROLLER="Pro Controller").
+    /// The real controllers, or the made-up one a snapshot asks for (APP_SNAPSHOT_CONTROLLER="Pro Controller"),
+    /// with buttons held down (APP_SNAPSHOT_PRESSED=right,l1).
     static func forSettings() -> ControllerMonitor {
         let environment = ProcessInfo.processInfo.environment
         guard environment["APP_SNAPSHOT"] != nil, let name = environment["APP_SNAPSHOT_CONTROLLER"] else { return ControllerMonitor() }
-        return ControllerMonitor(sample: name.isEmpty ? [] : [ConnectedController(name: name)])
+        let pressed = (environment["APP_SNAPSHOT_PRESSED"] ?? "").split(separator: ",").compactMap { ControllerButton(rawValue: String($0)) }
+        return ControllerMonitor(sample: name.isEmpty ? [] : [ConnectedController(name: name)], pressed: Set(pressed))
     }
 }

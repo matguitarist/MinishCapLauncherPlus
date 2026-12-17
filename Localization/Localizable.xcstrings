@@ -2801,6 +2801,16 @@
         }
       }
     },
+    "Press a button on your controller to see what it does here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur un bouton de la manette pour voir ici ce qu’il fait."
+          }
+        }
+      }
+    },
     "Press a key with Control, Option or Shift if you like. Right-click a shortcut to clear it.": {
       "localizations": {
         "fr": {

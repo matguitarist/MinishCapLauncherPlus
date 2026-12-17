@@ -41,7 +41,8 @@ Shared rules for how every project is laid out and named:
 
 - `APP_SNAPSHOT_MIN=1 tools/snap.sh` shoots the window at its smallest size.
 - `APP_SNAPSHOT_CONTROLLER="Pro Controller" tools/snap.sh` shows Settings › Controls as with that controller
-  connected (ControllerKit guesses the family from the name); empty for none.
+  connected (ControllerKit guesses the family from the name); empty for none. `APP_SNAPSHOT_PRESSED=right,l1` holds
+  buttons down.
 - `MINISH_CAP_ROM_PATH=<rom> APP_SELFTEST_BUILD=1 tools/selftest.sh` builds the game for real (about four
   minutes with the rebuild, needs the network), plays 300 frames headless, rebuilds it and checks effects.
 - Never test against the real database, `~/Library/Application Support/MinishCapLauncherPlus/MinishCapLauncherPlus.store`.
