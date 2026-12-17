@@ -22,11 +22,11 @@ let package = Package(
         // Our own Metal picture effects (LCD, CRTs, Scale2x), their contract and previews, shared by my apps.
         .package(url: "https://github.com/matguitarist/ShaderKit", from: "0.2.0"),
         // Controllers, their buttons' names and icons, shared by my apps.
-        .package(path: "../../kits/ControllerKit"),
+        .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.3.0"),
         // RetroAchievements sign-in and each game's achievements, shared with Attic.
         .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
         // What my Game Boy Advance launchers share: ROM check, building with gbarecomp, profiles, game settings.
-        .package(path: "../../kits/GBALauncherKit"),
+        .package(url: "https://github.com/matguitarist/GBALauncherKit", from: "0.5.0"),
         .package(url: "https://github.com/matguitarist/LauncherKit", from: "0.6.1"),
     ],
     targets: [

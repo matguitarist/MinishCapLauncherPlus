@@ -350,7 +350,7 @@ struct ControlsSettingsView: View {
         .disabled(model.isPlaying)
         Section {
             ConnectedControllersList(controllers, accent: Palette.accent)
-            ControllerIconsPicker(selection: Bindable(model).controllerIcons)
+            ControllerIconsPicker(selection: Bindable(controllers).chosenIcons)
         } header: {
             Text("Controllers")
         } footer: {
@@ -648,19 +648,5 @@ enum KeyTitle {
         let key = parts.popLast() ?? ""
         let symbols = parts.map { ["ctrl": "⌃", "alt": "⌥", "shift": "⇧"][$0.lowercased()] ?? $0 }.joined()
         return symbols.isEmpty ? title(key) : "\(symbols) \(title(key))"
-    }
-}
-
-extension ControllerMonitor {
-    /// The real controllers, or the made-up ones a snapshot asks for (APP_SNAPSHOT_CONTROLLER="Pro Controller;Stadia
-    /// Controller", the first in use), with buttons held down (APP_SNAPSHOT_PRESSED=right,l1).
-    static func forApp() -> ControllerMonitor {
-        let environment = ProcessInfo.processInfo.environment
-        guard environment["APP_SNAPSHOT"] != nil, let names = environment["APP_SNAPSHOT_CONTROLLER"] else { return ControllerMonitor() }
-        let pressed = (environment["APP_SNAPSHOT_PRESSED"] ?? "").split(separator: ",").compactMap { ControllerButton(rawValue: String($0)) }
-        let levels = [0.76, 0.12]
-        return ControllerMonitor(sample: names.split(separator: ";").enumerated().map { index, name in
-            ConnectedController(name: String(name), battery: ControllerBattery(level: levels[index % levels.count]))
-        }, pressed: Set(pressed))
     }
 }
