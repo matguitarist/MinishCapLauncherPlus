@@ -21,6 +21,9 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.3.1"),
         // Our own Metal picture effects (LCD, CRTs, Scale2x), their contract and previews, shared by my apps.
         .package(url: "https://github.com/matguitarist/ShaderKit", from: "0.2.0"),
+        // Controllers, their buttons' names and icons, shared by my apps. Local until its first release: then
+        // use .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.1.0") before merging to main.
+        .package(path: "../../kits/ControllerKit"),
         // RetroAchievements sign-in and each game's achievements, shared with Attic.
         .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
         // What my Game Boy Advance launchers share: ROM check, building with gbarecomp, profiles, game settings.
@@ -43,6 +46,7 @@ let package = Package(
                            .product(name: "ArchiveKit", package: "ArchiveKit"), .product(name: "DownloadKit", package: "DownloadKit"),
                            .product(name: "FileKit", package: "FileKit"), .product(name: "AppTestKit", package: "AppTestKit"),
                            .product(name: "AchievementsKitUI", package: "AchievementsKit"),
+                           .product(name: "ControllerKitUI", package: "ControllerKit"),
                            .product(name: "ShaderKitUI", package: "ShaderKit")],
             // App code runs on the main thread unless you say otherwise.
             swiftSettings: [.defaultIsolation(MainActor.self)],

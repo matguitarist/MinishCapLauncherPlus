@@ -1,5 +1,6 @@
 import AppKit
-import GameController
+import ControllerKit
+import ControllerKitUI
 import MinishCapLauncherPlusKit
 import SwiftUI
 
@@ -262,7 +263,7 @@ struct ControlsSettingsView: View {
     @State private var pad = PadMapping()
     @State private var loadedFor: UUID?
     @State private var saveError: String?
-    @State private var controllers = ControllerMonitor()
+    @State private var controllers = ControllerMonitor.forSettings()
     @State private var listening: ControlTarget?
     @State private var monitor: Any?
 
@@ -352,7 +353,8 @@ struct ControlsSettingsView: View {
     }
 
     private var connected: String {
-        controllers.names.isEmpty ? String(localized: "None connected") : controllers.names.formatted(.list(type: .and))
+        let names = controllers.controllers.map { $0.name ?? String(localized: "Controller") }
+        return names.isEmpty ? String(localized: "None connected") : names.formatted(.list(type: .and))
     }
 
     // MARK: Controller
@@ -366,7 +368,7 @@ struct ControlsSettingsView: View {
         if padEditable {
             Picker(button.title, selection: Binding { pad.sources[button] ?? "none" } set: { pad.sources[button] = $0 }) {
                 ForEach(PadMapping.choices, id: \.self) { source in
-                    Text(PadTitle.title(source)).tag(source)
+                    padLabel(source).tag(source)
                 }
                 if let value = pad.sources[button], !PadMapping.choices.contains(value) {
                     Text("Other (\(value))").tag(value)
@@ -378,8 +380,18 @@ struct ControlsSettingsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(Text("Controller button for \(button.title)"))
         } else {
-            Text(PadTitle.title(PadMapping.defaults[button] ?? "none"))
+            padLabel(PadMapping.defaults[button] ?? "none")
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    /// The button as it looks on the controller in use, or by where it sits when none is connected.
+    @ViewBuilder private func padLabel(_ source: String) -> some View {
+        let family = controllers.current?.family
+        if let button = ControllerButton(sdlSource: source, on: family) {
+            ControllerButtonLabel(button, on: family)
+        } else {
+            Text("Not set")
         }
     }
 
@@ -559,33 +571,6 @@ extension GameHotkey {
     }
 }
 
-/// Controller buttons by where they sit, so the names fit any controller.
-enum PadTitle {
-    static func title(_ source: String) -> String {
-        switch source {
-        case "dpup": String(localized: "D-pad Up")
-        case "dpdown": String(localized: "D-pad Down")
-        case "dpleft": String(localized: "D-pad Left")
-        case "dpright": String(localized: "D-pad Right")
-        case "a": String(localized: "Bottom Button")
-        case "b": String(localized: "Right Button")
-        case "x": String(localized: "Left Button")
-        case "y": String(localized: "Top Button")
-        case "leftshoulder": String(localized: "Left Shoulder")
-        case "rightshoulder": String(localized: "Right Shoulder")
-        case "lefttrigger+": String(localized: "Left Trigger")
-        case "righttrigger+": String(localized: "Right Trigger")
-        case "leftstick": String(localized: "Left Stick Press")
-        case "rightstick": String(localized: "Right Stick Press")
-        case "back": String(localized: "Back (View)")
-        case "start": String(localized: "Start (Menu)")
-        case "guide": String(localized: "Home")
-        case "none", "": String(localized: "Not set")
-        default: source
-        }
-    }
-}
-
 /// Mac names for SDL's key names.
 enum KeyTitle {
     static func title(_ name: String) -> String {
@@ -626,27 +611,11 @@ enum KeyTitle {
     }
 }
 
-/// Names of the connected game controllers, kept current as they connect and disconnect.
-/// Ported from SM Launcher Plus.
-@MainActor @Observable
-final class ControllerMonitor {
-    private(set) var names: [String] = []
-    @ObservationIgnored private var observers: [NSObjectProtocol] = []
-
-    init() {
-        refresh()
-        for name in [Notification.Name.GCControllerDidConnect, .GCControllerDidDisconnect] {
-            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.refresh() }
-            })
-        }
-    }
-
-    private func refresh() {
-        names = Self.connected()
-    }
-
-    static func connected() -> [String] {
-        GCController.controllers().map { $0.vendorName ?? String(localized: "Controller") }
+extension ControllerMonitor {
+    /// The real controllers, or the made-up one a snapshot asks for (APP_SNAPSHOT_CONTROLLER="Pro Controller").
+    static func forSettings() -> ControllerMonitor {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["APP_SNAPSHOT"] != nil, let name = environment["APP_SNAPSHOT_CONTROLLER"] else { return ControllerMonitor() }
+        return ControllerMonitor(sample: name.isEmpty ? [] : [ConnectedController(name: name)])
     }
 }

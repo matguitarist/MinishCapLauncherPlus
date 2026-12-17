@@ -1,5 +1,6 @@
 import AppKit
 import AppShellUpdates
+import ControllerKit
 import MinishCapLauncherPlusKit
 import SwiftUI
 
@@ -201,6 +202,7 @@ struct AboutSection: View {
             }
             Link("gbarecomp Framework", destination: Credits.framework)
             Link("Picture effects: ShaderKit (MIT)", destination: Credits.shaderKit)
+            Link("Controller icons: Universal Dynamic Input (CC0)", destination: ControllerIcons.creditURL)
             DisclosureGroup("Build sources") {
                 ForEach(BuildRecipe.allSources, id: \.name) { source in
                     LabeledContent {
@@ -230,7 +232,8 @@ enum AboutCredits {
             .text(built + "\n" + String(localized: "The games are by \(Credits.gameAuthor), built on ") + "gbarecomp by \(Credits.frameworkAuthor)."),
             .links(Game.allCases.flatMap { [($0.port, Credits.project($0)), ("MIT", Credits.license($0))] }
                    + [("gbarecomp", Credits.framework), (Credits.frameworkLicenseName, Credits.frameworkLicense),
-                      ("ShaderKit", Credits.shaderKit)]),
+                      ("ShaderKit", Credits.shaderKit),
+                      (ControllerIcons.creditName, ControllerIcons.creditURL)]),
             .text(String(localized: "Minish Cap Launcher Plus ships no game files. Your ROMs stay where they are.")),
         ]
     }

@@ -1,6 +1,7 @@
 import AppKit
 import AppTestKit
 import ArchiveKit
+import ControllerKit
 import LogKit
 import ProcessKit
 import SwiftData
@@ -65,8 +66,8 @@ extension SelfTest {
             }
             check("About shows each game's recipe or that it isn't built",
                   about.string.contains(String(localized: "\(Game.minishCap.port) built from recipe \("2026.12.02")")), about.string)
-            check("About links to both games, gbarecomp, ShaderKit and their licenses",
-                  links == Set(Game.allCases.flatMap { [Credits.project($0), Credits.license($0)] } + [Credits.framework, Credits.frameworkLicense, Credits.shaderKit]), "\(links)")
+            check("About links to both games, gbarecomp, ShaderKit, the controller icons and their licenses",
+                  links == Set(Game.allCases.flatMap { [Credits.project($0), Credits.license($0)] } + [Credits.framework, Credits.frameworkLicense, Credits.shaderKit, ControllerIcons.creditURL]), "\(links)")
             check("About lists every pinned source with its commit",
                   !BuildRecipe.allSources.isEmpty && BuildRecipe.allSources.allSatisfy { $0.commitURL.absoluteString.hasSuffix("/commit/" + $0.commit) && $0.commit.count == 40 },
                   "\(BuildRecipe.allSources.count) sources")
@@ -300,6 +301,11 @@ extension SelfTest {
             model.context.delete(profile)
             try? model.context.save()
         }
+        // Every controller button the settings offer has its name and look on each kind of controller.
+        let unknown = PadMapping.choices.filter { source in
+            source != "none" && !ControllerFamily.allCases.allSatisfy { ControllerButton(sdlSource: source, on: $0) != nil }
+        }
+        check("every controller button offered is one ControllerKit knows", unknown.isEmpty, "\(unknown)")
         try? FileManager.default.createDirectory(at: profile.gameFolder, withIntermediateDirectories: true)
         var display = DisplaySettings()
         display.scale = 2

@@ -481,16 +481,6 @@
         }
       }
     },
-    "Back (View)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retour (Affichage)"
-          }
-        }
-      }
-    },
     "Back Up Now": {
       "localizations": {
         "fr": {
@@ -567,16 +557,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrandir la fenêtre"
-          }
-        }
-      }
-    },
-    "Bottom Button": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouton du bas"
           }
         }
       }
@@ -1131,6 +1111,16 @@
         }
       }
     },
+    "Controller icons: Universal Dynamic Input (CC0)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icônes de manette : Universal Dynamic Input (CC0)"
+          }
+        }
+      }
+    },
     "Controls": {
       "localizations": {
         "fr": {
@@ -1147,46 +1137,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "copie"
-          }
-        }
-      }
-    },
-    "D-pad Down": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Croix bas"
-          }
-        }
-      }
-    },
-    "D-pad Left": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Croix gauche"
-          }
-        }
-      }
-    },
-    "D-pad Right": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Croix droite"
-          }
-        }
-      }
-    },
-    "D-pad Up": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Croix haut"
           }
         }
       }
@@ -1811,16 +1761,6 @@
         }
       }
     },
-    "Home": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accueil"
-          }
-        }
-      }
-    },
     "How the 240 × 160 picture is enlarged": {
       "localizations": {
         "fr": {
@@ -2141,16 +2081,6 @@
         }
       }
     },
-    "Left Button": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouton de gauche"
-          }
-        }
-      }
-    },
     "Left Command": {
       "localizations": {
         "fr": {
@@ -2187,36 +2117,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maj gauche"
-          }
-        }
-      }
-    },
-    "Left Shoulder": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouton L"
-          }
-        }
-      }
-    },
-    "Left Stick Press": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clic du stick gauche"
-          }
-        }
-      }
-    },
-    "Left Trigger": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gâchette gauche"
           }
         }
       }
@@ -3401,16 +3301,6 @@
         }
       }
     },
-    "Right Button": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouton de droite"
-          }
-        }
-      }
-    },
     "Right Command": {
       "localizations": {
         "fr": {
@@ -3447,36 +3337,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maj droite"
-          }
-        }
-      }
-    },
-    "Right Shoulder": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouton R"
-          }
-        }
-      }
-    },
-    "Right Stick Press": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clic du stick droit"
-          }
-        }
-      }
-    },
-    "Right Trigger": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gâchette droite"
           }
         }
       }
@@ -3847,16 +3707,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lancer %@ (⌘R)"
-          }
-        }
-      }
-    },
-    "Start (Menu)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start (Menu)"
           }
         }
       }
@@ -4497,16 +4347,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce zip ne contient aucune sauvegarde de jeu."
-          }
-        }
-      }
-    },
-    "Top Button": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouton du haut"
           }
         }
       }
