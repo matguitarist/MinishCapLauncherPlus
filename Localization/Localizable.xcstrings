@@ -341,16 +341,6 @@
         }
       }
     },
-    "Aim diagonally": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Viser en diagonale"
-          }
-        }
-      }
-    },
     "Aim down": {
       "localizations": {
         "fr": {
@@ -1551,6 +1541,16 @@
         }
       }
     },
+    "Fuse Kinstones": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fusion de fragments"
+          }
+        }
+      }
+    },
     "Game": {
       "localizations": {
         "fr": {
@@ -1951,12 +1951,12 @@
         }
       }
     },
-    "Jump": {
+    "Items and map": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sauter"
+            "value": "Objets et carte"
           }
         }
       }
@@ -2371,16 +2371,6 @@
         }
       }
     },
-    "Missiles": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Missiles"
-          }
-        }
-      }
-    },
     "Mixes the music at 21 kHz instead of 13 kHz, as Metroid Zero Mission Redux does.": {
       "localizations": {
         "fr": {
@@ -2707,16 +2697,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
-          }
-        }
-      }
-    },
-    "Pause and map": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause et carte"
           }
         }
       }
@@ -3361,6 +3341,16 @@
         }
       }
     },
+    "Roll, talk, grab": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouler, parler, saisir"
+          }
+        }
+      }
+    },
     "Run": {
       "localizations": {
         "fr": {
@@ -3507,16 +3497,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Net"
-          }
-        }
-      }
-    },
-    "Shoot": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tirer"
           }
         }
       }
@@ -3787,6 +3767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tab"
+          }
+        }
+      }
+    },
+    "Talk to Ezlo": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parler à Exelo"
           }
         }
       }
@@ -4697,6 +4687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveaux commits disponibles (%@)"
+          }
+        }
+      }
+    },
+    "Use item": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser l’objet"
           }
         }
       }

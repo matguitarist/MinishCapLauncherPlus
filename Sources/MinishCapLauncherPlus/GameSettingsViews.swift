@@ -546,12 +546,12 @@ extension GBAButton {
     /// What the button does in The Minish Cap.
     var action: String? {
         switch self {
-        case .a: String(localized: "Jump")
-        case .b: String(localized: "Shoot")
-        case .l: String(localized: "Aim diagonally")
-        case .r: String(localized: "Missiles")
-        case .start: String(localized: "Pause and map")
-        default: nil
+        case .a, .b: String(localized: "Use item")
+        case .l: String(localized: "Fuse Kinstones")
+        case .r: String(localized: "Roll, talk, grab")
+        case .start: String(localized: "Items and map")
+        case .select: String(localized: "Talk to Ezlo")
+        case .up, .down, .left, .right: nil
         }
     }
 }
