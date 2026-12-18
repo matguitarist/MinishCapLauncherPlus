@@ -126,6 +126,8 @@ extension AppModel {
             log.post(.error, "Unable to set the controller's buttons: \(error.localizedDescription)", source: "Play")
         }
         do {
+            // The game plays with SDL's first controller: it sees only the one in use, so that's the one.
+            let environment = GameLaunch.controllerEnvironment(controllers.current).merging(environment) { _, given in given }
             game = try await GameRunner(profile: profile, rom: source.rom, extraArguments: extraArguments, environment: environment) { [weak self] status in
                 self?.gameEnded(status: status)
             }
