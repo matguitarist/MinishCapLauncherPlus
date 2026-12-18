@@ -297,65 +297,26 @@ struct ControlsSettingsView: View {
     }
 
     @ViewBuilder private var form: some View {
-        Section {
-            Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.xs) {
-                GridRow(alignment: .firstTextBaseline) {
-                    Text("Button")
-                    Text("Keyboard")
-                    VStack(alignment: .leading) {
-                        Text("Controller")
-                        Text(connected)
-                            .font(.caption)
-                            .lineLimit(1)
-                            .truncationMode(.tail)
-                            .help(connected)
-                    }
+        ControllersSection(controllers, accent: Palette.accent,
+                           footer: Text("Each kind of controller keeps its own buttons. The game uses those of the one you used last when it starts."))
+        ButtonMappingSection(
+            rows: GBAButton.allCases.map { button in
+                ButtonMappingRow(id: button.rawValue, title: button.title, action: button.action, isPressed: isPressed(button)) {
+                    keyCell(button)
+                } controller: {
+                    padCell(button)
                 }
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                ForEach(GBAButton.allCases) { button in
-                    GridRow(alignment: .firstTextBaseline) {
-                        HStack(spacing: Space.xs) {
-                            Text(button.title)
-                                .foregroundStyle(isPressed(button) ? AnyShapeStyle(Palette.accentText) : AnyShapeStyle(.primary))
-                            if let action = button.action {
-                                Text(action).foregroundStyle(.secondary)
-                            }
-                        }
-                        .accessibilityElement(children: .combine)
-                        keyCell(button)
-                        padCell(button)
-                    }
-                }
-            }
-            .tint(.primary)
-            HStack {
-                if padEditable {
-                    Button("Swap A and B") { (pad.sources[.a], pad.sources[.b]) = (pad.sources[.b], pad.sources[.a]) }
-                        .help("Trades the controller's buttons for A and B. On a Game Boy Advance, A is on the right.")
-                }
-                Spacer()
-                Button("Restore Defaults") { settings.keys = ControlSettings.defaultKeys; pad = PadMapping() }
-                    .disabled(settings.keys == ControlSettings.defaultKeys && pad == PadMapping())
-            }
-        } header: {
-            Text("Player 1")
-        } footer: {
-            if padEditable {
-                Text("Click a key or a controller button, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.")
-            } else {
-                Text("Click a key, then press the new one. The keyboard and a controller work at the same time. To change the controller's buttons, build the game again from its page: builds before 2026.12.02.2 have them fixed.")
-            }
-        }
+            },
+            controllerCaption: connected,
+            swap: padEditable ? (.ab, { (pad.sources[.a], pad.sources[.b]) = (pad.sources[.b], pad.sources[.a]) }) : nil,
+            restore: { settings.keys = ControlSettings.defaultKeys; pad = PadMapping() },
+            canRestore: settings.keys != ControlSettings.defaultKeys || pad != PadMapping(),
+            accent: Palette.accentText,
+            footer: padEditable
+                ? Text("Click a key or a controller button, then press the new one. The keyboard and a controller work at the same time, and the left stick moves like the d-pad.")
+                : Text("Click a key, then press the new one. The keyboard and a controller work at the same time. To change the controller's buttons, build the game again from its page: builds before 2026.12.02.2 have them fixed.")
+        )
         .disabled(model.isPlaying)
-        Section {
-            ConnectedControllersList(controllers, accent: Palette.accent)
-            ControllerIconsPicker(selection: Bindable(controllers).chosenIcons)
-        } header: {
-            Text("Controllers")
-        } footer: {
-            Text("Each kind of controller keeps its own buttons. The game uses those of the one you used last when it starts.")
-        }
         Section {
             ForEach(GameHotkey.allCases) { hotkey in
                 LabeledContent(hotkey.title) { hotkeyCell(hotkey) }
