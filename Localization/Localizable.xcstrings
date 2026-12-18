@@ -421,7 +421,7 @@
         }
       }
     },
-    "An effect replaces Display › Scaling; screen colours and scanlines still apply. The preview uses a made-up scene.": {
+    "An effect replaces Display › Scaling; screen colors and scanlines still apply. The preview uses a made-up scene.": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1421,7 +1421,7 @@
         }
       }
     },
-    "Fixes the colours of sprites during fades, and adds Clearer music and a low-energy beep switch to Settings › Sound. Saves and settings stay.": {
+    "Fixes the colors of sprites during fades, and adds Clearer music and a low-energy beep switch to Settings › Sound. Saves and settings stay.": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1542,16 +1542,6 @@
       }
     },
     "Full screen": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plein écran"
-          }
-        }
-      }
-    },
-    "Fullscreen": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -2681,7 +2671,7 @@
         }
       }
     },
-    "Original game colours": {
+    "Original game colors": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -3461,7 +3451,7 @@
         }
       }
     },
-    "Screen colours": {
+    "Screen colors": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -3591,7 +3581,7 @@
         }
       }
     },
-    "Show the colours as a real Game Boy Advance screen did": {
+    "Show the colors as a real Game Boy Advance screen did": {
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -4751,12 +4741,12 @@
         }
       }
     },
-    "VSync": {
+    "V-Sync": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "VSync"
+            "value": "Synchronisation verticale"
           }
         }
       }

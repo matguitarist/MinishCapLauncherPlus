@@ -2,6 +2,7 @@ import AppKit
 import ControllerKit
 import ControllerKitUI
 import MinishCapLauncherPlusKit
+import LauncherKitUI
 import SwiftUI
 
 /// Reloads the settings when the profile changes or a game ends.
@@ -16,22 +17,28 @@ struct SettingsGamePicker: View {
 
     var body: some View {
         @Bindable var model = model
-        Section {
-            Picker("Game", selection: $model.activeGame) {
-                ForEach(Game.allCases) { game in
-                    Text(verbatim: game.name).tag(game)
+        if let profile = model.currentProfile {
+            ProfileSettingsSection(profiles: model.profiles, current: profile, isPlaying: model.isPlaying,
+                                   title: title(_:),
+                                   note: Text("Changes apply the next time you play \(profile.name).")) { picked in
+                model.activeGame = picked.game
+                model.selection = picked.uuid
+            }
+        } else if Game.allCases.count > 1 {
+            // No profile of this game yet: the game can still be switched to one that has.
+            Section {
+                Picker("Game", selection: $model.activeGame) {
+                    ForEach(Game.allCases) { game in
+                        Text(verbatim: game.name).tag(game)
+                    }
                 }
             }
-            if let profile = model.currentProfile {
-                LabeledContent("Profile", value: profile.name)
-            }
-        } footer: {
-            if model.isPlaying {
-                Text("Quit the game to change these settings.")
-            } else if let profile = model.currentProfile {
-                Text("Changes apply the next time you play \(profile.name).")
-            }
         }
+    }
+
+    /// The game's name too when the list holds profiles of several games and the profile's name doesn't say it.
+    private func title(_ profile: Profile) -> String {
+        Set(model.profiles.map(\.game)).count > 1 && profile.name != profile.game.name ? "\(profile.name) (\(profile.game.name))" : profile.name
     }
 }
 
@@ -43,20 +50,6 @@ struct NotInstalledSection: View {
         Section {
             Text("Build \(model.activeGame.name) first. Its settings appear here once it's installed.")
                 .foregroundStyle(.secondary)
-        }
-    }
-}
-
-/// Saves a profile's settings when they change, and shows why when that fails.
-struct SaveErrorSection: View {
-    let message: String?
-
-    var body: some View {
-        if let message {
-            Section {
-                Label(message, systemImage: "exclamationmark.triangle.fill")
-                    .symbolRenderingMode(.multicolor)
-            }
         }
     }
 }
@@ -113,14 +106,14 @@ struct DisplaySettingsView: View {
                 Text("Whole multiples only")
                 Text("Every pixel the same size, with a border around the picture.")
             }
-            Picker("Screen colours", selection: $settings.screen) {
-                Text("Original game colours").tag(ScreenModel.raw)
+            Picker("Screen colors", selection: $settings.screen) {
+                Text("Original game colors").tag(ScreenModel.raw)
                 Text("Game Boy Advance, unlit").tag(ScreenModel.unlit)
                 Text("Game Boy Advance SP, front light").tag(ScreenModel.frontlit)
                 Text("Game Boy Advance SP, backlight").tag(ScreenModel.backlit)
                 Text("Classic emulator look").tag(ScreenModel.classic)
             }
-            .help("Show the colours as a real Game Boy Advance screen did")
+            .help("Show the colors as a real Game Boy Advance screen did")
             Toggle("Scanlines", isOn: $settings.scanlines)
             LabeledContent("Strength") {
                 HStack(spacing: Space.sm) {
@@ -142,7 +135,7 @@ struct DisplaySettingsView: View {
             Text("Scanlines show when the picture is at least twice its size.")
         }
         .disabled(model.isPlaying)
-        SaveErrorSection(message: saveError)
+        SettingsErrorSection(saveError)
     }
 
     private var strength: Binding<Double> {
@@ -195,39 +188,17 @@ struct SoundSettingsView: View {
 
     @ViewBuilder private var form: some View {
         Section {
-            LabeledContent("Volume") {
-                HStack(spacing: Space.sm) {
-                    Slider(value: volume, in: 0...100) {
-                        Text("Volume")
-                    } minimumValueLabel: {
-                        Image(systemName: "speaker.fill").foregroundStyle(.secondary).accessibilityHidden(true)
-                    } maximumValueLabel: {
-                        Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary).accessibilityHidden(true)
-                    }
-                    .labelsHidden()
-                    .accessibilityValue(Text(percent(settings.volume)))
-                    ZStack(alignment: .trailing) {
-                        Text(percent(100)).hidden()
-                        Text(percent(settings.volume))
-                    }
-                    .monospacedDigit()
-                    .accessibilityHidden(true)
-                }
-            }
+            VolumeRow(value: $settings.volume)
             Toggle(isOn: $settings.enhanced) {
                 Text("Enhanced sound")
                 Text("Mixes the music at a higher quality than the Game Boy Advance could.")
             }
         }
         .disabled(model.isPlaying)
-        SaveErrorSection(message: saveError)
+        SettingsErrorSection(saveError)
     }
 
-    private var volume: Binding<Double> {
-        Binding { Double(settings.volume) } set: { settings.volume = SoundSettings.clamp(Int(($0 / 5).rounded()) * 5) }
-    }
 
-    private func percent(_ volume: Int) -> String { (Double(volume) / 100).formatted(.percent) }
 
     private func load(_ profile: Profile) {
         loadedFor = nil
@@ -332,7 +303,7 @@ struct ControlsSettingsView: View {
             Text("Press a key with Control, Option or Shift if you like. Right-click a shortcut to clear it.")
         }
         .disabled(model.isPlaying)
-        SaveErrorSection(message: saveError)
+        SettingsErrorSection(saveError)
     }
 
     private var connected: String {

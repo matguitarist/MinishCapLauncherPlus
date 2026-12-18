@@ -1,6 +1,7 @@
 import MinishCapLauncherPlusKit
 import ShaderKit
 import ShaderKitUI
+import LauncherKitUI
 import SwiftUI
 
 /// S-047: the Effects tab.
@@ -32,7 +33,7 @@ struct ProfileEffectSection: View {
             if !BuildRecipe.hasMetalEffects(version: profile.gameVersion) {
                 Text("This build can't show effects yet. Rebuild the game from its page; saves and settings stay.")
             } else {
-                Text("An effect replaces Display › Scaling; screen colours and scanlines still apply. The preview uses a made-up scene.")
+                Text("An effect replaces Display › Scaling; screen colors and scanlines still apply. The preview uses a made-up scene.")
             }
         }
         .disabled(model.isPlaying)
@@ -46,7 +47,7 @@ struct ProfileEffectSection: View {
                 saveError = error.localizedDescription
             }
         }
-        SaveErrorSection(message: saveError)
+        SettingsErrorSection(saveError)
     }
 
     private func load() {

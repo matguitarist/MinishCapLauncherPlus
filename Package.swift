@@ -27,7 +27,7 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
         // What my Game Boy Advance launchers share: ROM check, building with gbarecomp, profiles, game settings.
         .package(url: "https://github.com/matguitarist/GBALauncherKit", from: "0.6.0"),
-        .package(url: "https://github.com/matguitarist/LauncherKit", from: "0.6.1"),
+        .package(url: "https://github.com/matguitarist/LauncherKit", from: "0.8.0"),
     ],
     targets: [
         // Rules and data logic with no SwiftUI, so tests run without the app.
