@@ -1,6 +1,7 @@
 import AppKit
 import AppTestKit
 import MinishCapLauncherPlusKit
+import LauncherKit
 import SwiftUI
 
 /// Screenshot mode for agents.
@@ -107,6 +108,21 @@ enum Snapshot {
                 model.profileMessage = .kept(name: "Practice", folder: DataFolder.keptSaves)
             }, hide: { model.profileMessage = nil })
             // Play states (S-005): the game isn't started, only what the page shows.
+            // New upstream commits: the line that points to the setting, then the card with Update when test builds are on.
+            let newCommits = BranchUpdateState(
+                head: .init(sha: "0123456789abcdef", date: Date(timeIntervalSince1970: 1_797_000_000), message: "Sample"),
+                changes: VersionChanges(tag: "0123456", notes: "- Sample change"))
+            for (name, tests) in [("upstream-update", false), ("upstream-update-tests", true)] {
+                await run.shoot(name, settle: .seconds(0.8), show: {
+                    model.sidebar = .minishCap
+                    model.offersTestBuilds = tests
+                    model.upstreamStates[.minishCap] = newCommits
+                }, hide: {
+                    model.offersTestBuilds = false
+                    model.upstreamStates[.minishCap] = nil
+                })
+            }
+
             await run.shoot("play-running", settle: .seconds(0.8), show: {
                 model.sidebar = .minishCap
                 model.playStartedAt = Date.now.addingTimeInterval(-754)

@@ -146,10 +146,9 @@ final class AppModel {
             if !Store.isOverridden { UserDefaults.standard.set(offersTestBuilds, forKey: AppModel.offersTestBuildsKey) }
         }
     }
-    var upstreamStates: [Game: UpstreamCheckState] = Store.isOverridden ? [:] : (UpdateSchedule.readCache([Game: UpstreamCheckState].self, from: DataFolder.upstreamCache) ?? [:])
+    var upstreamStates: [Game: BranchUpdateState] = Store.isOverridden ? [:] : (UpdateSchedule.readCache([Game: BranchUpdateState].self, from: DataFolder.upstreamCache) ?? [:])
     var checkingUpstream = false
     var upstreamCheckError: String?
-    var showUpstreamChanges = false
 
     let container: ModelContainer
     var context: ModelContext { container.mainContext }

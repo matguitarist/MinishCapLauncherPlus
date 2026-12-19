@@ -611,16 +611,6 @@
         }
       }
     },
-    "Build the latest upstream commit into this profile. Your saves and settings stay.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Construire le dernier commit en amont dans ce profil. Vos sauvegardes et réglages restent."
-          }
-        }
-      }
-    },
     "Building %@": {
       "localizations": {
         "fr": {
@@ -1311,16 +1301,6 @@
         }
       }
     },
-    "Enable test builds in Settings › Updates to try the latest upstream commit.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez les versions de test dans Réglages › Mises à jour pour essayer le dernier commit en amont."
-          }
-        }
-      }
-    },
     "Energy and Map": {
       "localizations": {
         "fr": {
@@ -1827,16 +1807,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réception"
-          }
-        }
-      }
-    },
-    "Install %@ in this profile. Your saves, settings and mods stay. (⇧⌘U)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installer la version %@ dans ce profil. Vos sauvegardes, réglages et mods sont conservés. (⇧⌘U)"
           }
         }
       }
@@ -2947,16 +2917,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quittez le jeu pour mettre à jour"
-          }
-        }
-      }
-    },
-    "Read what changed since %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lire ce qui a changé depuis la %@"
           }
         }
       }
@@ -4651,16 +4611,6 @@
         }
       }
     },
-    "Update": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mettre à jour"
-          }
-        }
-      }
-    },
     "Update Now": {
       "localizations": {
         "fr": {
@@ -4707,16 +4657,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mise à jour…"
-          }
-        }
-      }
-    },
-    "Upstream commits available (%@)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveaux commits disponibles (%@)"
           }
         }
       }
@@ -4837,6 +4777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monter le volume"
+          }
+        }
+      }
+    },
+    "Wait for the build to finish": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendez la fin de la compilation"
           }
         }
       }
