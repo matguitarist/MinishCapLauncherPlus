@@ -1,5 +1,5 @@
 {
-  "originHash" : "2eca2da20837d09033768e4715ce9ee2d01a26403d401ad769fe44e4a38e7f9d",
+  "originHash" : "ef058371adc8909d27838426afa817ffebb84f0d57037b3a634a3eb379017e4e",
   "pins" : [
     {
       "identity" : "achievementskit",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/ArchiveKit",
       "state" : {
-        "revision" : "8470ef7f7238cc4f7ee124c4361b3734d7fd7453",
-        "version" : "0.3.1"
+        "revision" : "86634541025c50c3adad62c9235aa131f6c622c5",
+        "version" : "0.3.2"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/GBALauncherKit",
       "state" : {
-        "revision" : "b887bb66a605489e2019d7d873253ac61ffe3b28",
-        "version" : "0.6.0"
+        "revision" : "84baa873d1c78d7bec43b75aa5fbd63257838fed",
+        "version" : "0.6.3"
       }
     },
     {
@@ -89,6 +89,15 @@
       "state" : {
         "revision" : "f4128898bb08cec6ad2e102c141073a4f17b61c1",
         "version" : "0.7.0"
+      }
+    },
+    {
+      "identity" : "picturekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/matguitarist/PictureKit",
+      "state" : {
+        "revision" : "8e4b8a781d84e0cf351c1e3d1a4b76677b84dd3a",
+        "version" : "0.4.0"
       }
     },
     {

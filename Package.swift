@@ -26,7 +26,7 @@ let package = Package(
         // RetroAchievements sign-in and each game's achievements, shared with Attic.
         .package(url: "https://github.com/matguitarist/AchievementsKit", from: "0.2.0"),
         // What my Game Boy Advance launchers share: ROM check, building with gbarecomp, profiles, game settings.
-        .package(url: "https://github.com/matguitarist/GBALauncherKit", from: "0.6.0"),
+        .package(url: "https://github.com/matguitarist/GBALauncherKit", from: "0.6.3"),
         .package(url: "https://github.com/matguitarist/LauncherKit", from: "0.9.1"),
     ],
     targets: [
