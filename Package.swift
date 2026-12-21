@@ -20,7 +20,7 @@ let package = Package(
         // The self-test's lines and exit code, the snapshots and the /tmp guard, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.3.1"),
         // Our own Metal picture effects (LCD, CRTs, Scale2x), their contract and previews, shared by my apps.
-        .package(url: "https://github.com/matguitarist/ShaderKit", from: "0.2.0"),
+        .package(url: "https://github.com/matguitarist/ShaderKit", from: "0.2.1"),
         // Controllers, their buttons' names and icons, shared by my apps.
         .package(url: "https://github.com/matguitarist/ControllerKit", from: "0.8.0"),
         // RetroAchievements sign-in and each game's achievements, shared with Attic.
