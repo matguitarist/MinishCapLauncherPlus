@@ -1941,6 +1941,16 @@
         }
       }
     },
+    "Keep Display › Screen colors on Original game colors with this effect, or colors can be muted twice. An effect replaces Display › Scaling; scanlines still apply. The preview uses a made-up scene.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec cet effet, laissez Affichage › Couleurs de l’écran sur Couleurs d’origine du jeu, sinon les couleurs peuvent être atténuées deux fois. Un effet remplace Affichage › Agrandissement ; les lignes de balayage s’appliquent toujours. L’aperçu utilise une scène inventée."
+          }
+        }
+      }
+    },
     "Keep Playing": {
       "localizations": {
         "fr": {

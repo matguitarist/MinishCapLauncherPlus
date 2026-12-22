@@ -32,6 +32,9 @@ struct ProfileEffectSection: View {
                               style: EffectSettingsStyle(cornerRadius: Radius.control, spacing: Space.sm)) {
             if !BuildRecipe.hasMetalEffects(version: profile.gameVersion) {
                 Text("This build can't show effects yet. Rebuild the game from its page; saves and settings stay.")
+            } else if settings.effectID == "handheld-colors" {
+                // Screen colors imitates the same screens, so the two would stack.
+                Text("Keep Display › Screen colors on Original game colors with this effect, or colors can be muted twice. An effect replaces Display › Scaling; scanlines still apply. The preview uses a made-up scene.")
             } else {
                 Text("An effect replaces Display › Scaling; screen colors and scanlines still apply. The preview uses a made-up scene.")
             }

@@ -153,7 +153,7 @@ enum Snapshot {
                 // Display shows an effect with its preview (S-047); the seed's game folders are in the test data.
                 if let game = model.currentProfile?.gameFolder {
                     try? FileManager.default.createDirectory(at: game, withIntermediateDirectories: true)
-                    try? EffectSettings(effectID: "crt-arcade").write(game: game)
+                    try? EffectSettings(effectID: ProcessInfo.processInfo.environment["APP_SNAPSHOT_EFFECT"] ?? "crt-arcade").write(game: game)
                 }
                 await run.shootSettings(tabs: SettingsTab.allCases.map(\.rawValue), open: { openSettings() },
                                         select: { model.settingsTab = SettingsTab(rawValue: $0)! })
