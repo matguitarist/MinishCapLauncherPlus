@@ -2,6 +2,8 @@ import AppKit
 import MinishCapLauncherPlusKit
 import SwiftUI
 
+typealias GameArt = GBALauncherKit.GameArt
+
 /// S-043: the player's own art for each game, found in their front-end's media folder and read in place.
 extension AppModel {
     static let showsArtKey = "showsGameArt"

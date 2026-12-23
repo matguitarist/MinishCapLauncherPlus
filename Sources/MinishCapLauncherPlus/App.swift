@@ -24,6 +24,14 @@ struct MinishCapLauncherPlusApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var model = AppModel(container: Store.makeContainer())
 
+    init() {
+        ThemeStore.configure(brand: AccentOption(
+            id: "brand",
+            name: "Minish Green",
+            shades: .init(light: 0x9AD39A, base: 0x2E8B3E, deep: 0x23702F)
+        ))
+    }
+
     var body: some Scene {
         Window("Minish Cap Launcher Plus", id: "main") {
             ContentView()
