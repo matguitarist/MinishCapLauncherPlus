@@ -80,6 +80,7 @@ extension SelfTest {
             await checkManageProfiles(model: model)
             await checkSaveBackups(model: model)
             await checkDataFolderMove(model: model)
+            await checkSidebar(model: model)
         }
     }
 

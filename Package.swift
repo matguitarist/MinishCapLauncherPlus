@@ -18,7 +18,7 @@ let package = Package(
         // Moving the data folder to another disk without losing a file, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/FileKit", from: "0.5.0"),
         // The self-test's lines and exit code, the snapshots and the /tmp guard, shared by my Mac apps.
-        .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.4.0"),
+        .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.4.1"),
         // Our own Metal picture effects (LCD, CRTs, Scale2x), their contract and previews, shared by my apps.
         .package(url: "https://github.com/matguitarist/ShaderKit", from: "0.4.1"),
         // Controllers, their buttons' names and icons, shared by my apps.
