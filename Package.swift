@@ -12,7 +12,7 @@ let package = Package(
         // Runs zip, the game's --help and the tests' tools, with output read safely, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/ProcessKit", from: "0.5.0"),
         // Save backups, the release zip, and ROMs and mod files read out of a .zip or .7z, shared by my Mac apps.
-        .package(url: "https://github.com/matguitarist/ArchiveKit", from: "0.4.0"),
+        .package(url: "https://github.com/matguitarist/ArchiveKit", from: "0.4.1"),
         // The ROM archive reads and, in S-002, the build tools checked against their SHA-256, shared by my apps.
         .package(url: "https://github.com/matguitarist/DownloadKit", from: "0.5.0"),
         // Moving the data folder to another disk without losing a file, shared by my Mac apps.
